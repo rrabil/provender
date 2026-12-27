@@ -53,6 +53,18 @@
   eq("group lists every store", g.map(function (x) { return x.store; }), ["Lidl", "Trader Joe's", "Aldi"]);
   eq("group splits to-get and got", [g[2].need.length, g[2].got.length], [1, 1]);
 
+  /* remembered spots */
+  var tj = [it("Bananas", "TJ", "PRODUCE"), it("Apples", "TJ", "PRODUCE"), it("Milk", "TJ", "DAIRY & EGGS"), it("Soap", "TJ", "HOUSEHOLD")];
+  var names = function (xs) { return xs.map(function (i) { return i.name; }); };
+  var ranks = S.ranksFor("TJ", [tj[2], tj[0], tj[1]]);   /* Milk, Bananas, Apples */
+  eq("sortStore puts remembered spots first and unplaced items after the last placed one from their aisle",
+    names(S.sortStore(tj, "TJ", ROUTING, ranks)), ["Milk", "Bananas", "Apples", "Soap"]);
+  var later = [it("Kiwi", "TJ", "PRODUCE"), it("Bananas", "TJ", "PRODUCE"), it("Milk", "TJ", "DAIRY & EGGS")];
+  eq("an item that comes back on a later list returns to its spot; a new produce item sits after the last placed produce",
+    names(S.sortStore(later, "TJ", ROUTING, ranks)), ["Milk", "Bananas", "Kiwi"]);
+  eq("spots are per store", names(S.sortStore([it("Milk", "Aldi", "DAIRY & EGGS"), it("Apples", "Aldi", "PRODUCE")], "Aldi", ROUTING, ranks)), ["Apples", "Milk"]);
+  eq("rank keys ignore case and spacing", S.rankKey("TJ", " Whole  Milk"), "TJ|whole milk");
+
   /* keepText */
   eq("keepText lists every store and only items still to get",
     S.keepText([it("Pears", "Aldi", "PRODUCE", { qty: "4" }), it("Eggs", "Aldi", "DAIRY & EGGS", { got: { by: "R", at: 2 } })], ROUTING.storeOrder, ROUTING),

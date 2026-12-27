@@ -44,7 +44,10 @@ what's being cooked, builds the week's JSON from `/private`, and hands back the 
 One standing list you shop from, grouped by store in aisle order. Add anything on any day,
 tick items off as you shop (with Undo), and send the week's Review list into it. When you're
 signed in it's shared live with your household and shows who got what; signed out it stays in
-this browser. **Copy for Google Keep** in its menu still makes a Keep-ready copy.
+this browser. Tap **I'll go** on a store to split the trip. **Edit list** in the menu lets you
+drag items into the order you shop (remembered for next time), move them to another store, or
+remove them. **Add a store** adds one of your own. **Copy for Google Keep** in the menu still
+makes a Keep-ready copy.
 
 ## Install on a phone or computer
 

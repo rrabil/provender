@@ -59,10 +59,16 @@
     return out;
   }
 
-  /* One store's items in walking order: aisle by aisle (that store's section order from
-     routing.json, else the general section list), A to Z within an aisle. */
-  function sortStore(items, store, routing) {
+  /* The key a remembered spot is saved under: the store plus the item's name. */
+  function rankKey(store, name) { return store + "|" + sameKey(name); }
+
+  /* One store's items in walking order. By default: aisle by aisle (that store's section
+     order from routing.json, else the general section list), A to Z within an aisle.
+     ranks ({rankKey: number}) are spots someone set by dragging; they win. An item nobody
+     has placed goes in just after the last placed item from the same or an earlier aisle. */
+  function sortStore(items, store, routing, ranks) {
     routing = routing || {};
+    ranks = ranks || {};
     var order = (routing.sectionOrderByStore && routing.sectionOrderByStore[store]) || routing.sections || [];
     var all = routing.sections || [];
     function idx(sec) {
@@ -71,16 +77,34 @@
       var j = all.indexOf(sec);
       return order.length + (j === -1 ? all.length : j);
     }
-    return items.slice().sort(function (a, b) {
+    var byAisle = items.slice().sort(function (a, b) {
       return (idx(a.section) - idx(b.section)) ||
         a.name.toLowerCase().localeCompare(b.name.toLowerCase());
     });
+    function rankOf(i) { var r = ranks[rankKey(store, i.name)]; return typeof r === "number" ? r : null; }
+    if (!byAisle.some(function (i) { return rankOf(i) !== null; })) return byAisle;
+    var placed = byAisle.filter(function (i) { return rankOf(i) !== null; });
+    var keyed = byAisle.map(function (it, n) {
+      var r = rankOf(it);
+      if (r !== null) return { it: it, k: r, n: n };
+      var before = placed.filter(function (p) { return idx(p.section) <= idx(it.section); })
+        .map(rankOf).sort(function (x, y) { return x - y; });
+      return { it: it, k: before.length ? before[before.length - 1] + 0.5 : -0.5, n: n };
+    });
+    return keyed.sort(function (a, b) { return (a.k - b.k) || (a.n - b.n); }).map(function (x) { return x.it; });
+  }
+
+  /* After someone reorders a store: remember every item's spot there, 0, 1, 2… */
+  function ranksFor(store, itemsInOrder) {
+    var out = {};
+    itemsInOrder.forEach(function (i, n) { out[rankKey(store, i.name)] = n; });
+    return out;
   }
 
   /* [{ store, need: [items], got: [items] }] in store order, every store listed. */
-  function group(list, storeOrder, routing) {
+  function group(list, storeOrder, routing, ranks) {
     return storesFor(list, storeOrder).map(function (store) {
-      var xs = sortStore((list || []).filter(function (i) { return i.store === store; }), store, routing);
+      var xs = sortStore((list || []).filter(function (i) { return i.store === store; }), store, routing, ranks);
       return {
         store: store,
         need: xs.filter(function (i) { return !i.got; }),
@@ -91,9 +115,9 @@
 
   /* The Google Keep paste (data/keep-format.md): every store on its own ----LINE----, then
      the items still to get, one per line, no blank lines. */
-  function keepText(list, storeOrder, routing) {
+  function keepText(list, storeOrder, routing, ranks) {
     var lines = [];
-    group(list, storeOrder, routing).forEach(function (g) {
+    group(list, storeOrder, routing, ranks).forEach(function (g) {
       lines.push("----" + g.store.toUpperCase() + "----");
       g.need.forEach(function (i) { lines.push(i.qty ? i.name + " (" + i.qty + ")" : i.name); });
     });
@@ -106,6 +130,8 @@
     planMerge: planMerge,
     storesFor: storesFor,
     sortStore: sortStore,
+    rankKey: rankKey,
+    ranksFor: ranksFor,
     group: group,
     keepText: keepText
   };

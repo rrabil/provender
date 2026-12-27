@@ -251,6 +251,31 @@
   /* cb({id: item}) on every change. */
   function watchShopItems(cb, onError){ return watchKind("shopitem", cb, onError); }
 
+  /* Shopping list settings, each one document under "library" holding a map, merged in by
+     key like the aisle corrections, so two phones changing different keys never overwrite
+     each other: "shopStores" (stores you added), "shopClaims" (who's going to which store),
+     "shopOrder" (spots items were dragged to). entries: {key: value, or null to remove}. */
+  var SHOP_MAPS = { stores:"shopStores", claims:"shopClaims", order:"shopOrder" };
+
+  function saveShopMap(which, entries){
+    var map = {};
+    Object.keys(entries).forEach(function(k){
+      map[k] = entries[k] == null ? firebase.firestore.FieldValue.delete() : entries[k];
+    });
+    return db.collection("library").doc(SHOP_MAPS[which]).set({
+      map: map,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedBy: (user && user.email) || ""
+    }, { merge: true });
+  }
+
+  /* cb(map) on every change; {} before anything has been saved. */
+  function watchShopMap(which, cb, onError){
+    return db.collection("library").doc(SHOP_MAPS[which]).onSnapshot(function(snap){
+      cb((snap.exists && snap.data().map) || {});
+    }, onError || function(){});
+  }
+
   /* Read a recipe from photos or a link with the readRecipe server helper (functions/index.js).
      data: { photos: [{mimeType, data}] } or { url }. Resolves { name, description, ingredients[], sourceUrl }. */
   var fnReady = null;
@@ -274,6 +299,8 @@
     saveShopItems: saveShopItems,
     deleteShopItems: deleteShopItems,
     watchShopItems: watchShopItems,
+    saveShopMap: saveShopMap,
+    watchShopMap: watchShopMap,
     saveRecipe: saveRecipe,
     saveStaple: saveStaple,
     clearEdits: clearEdits,
