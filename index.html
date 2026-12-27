@@ -731,6 +731,8 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
 .tile-sub{min-height:50px;border-top:1px solid var(--line);color:var(--accent);font-weight:700;font-size:15px}
 .tile-sub:hover,.tile-main:hover{background:var(--accent-soft)}
 .tile-hero{background:var(--accent);border-color:var(--accent)}
+.tile-wide{grid-column:1/-1}
+.tile-wide .tile-main{min-height:0}
 .tile-hero .tile-main,.tile-hero .tile-main span,.tile-hero .tile-sub{color:var(--ground)}
 .tile-hero .tile-main svg{stroke:var(--ground)}
 .tile-hero .tile-sub{border-top-color:rgba(255,255,255,.28);font-weight:500}
@@ -800,6 +802,76 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
 #viewEdit .actionbar{flex-wrap:wrap}
 @media (max-width:480px){#viewEdit .actionbar #editSaveAdd{flex:1 1 100%;order:3;justify-content:center}}
 #editDelete{margin-top:18px}
+/* ---------- shopping list ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.shop-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.shop-head h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(28px,5.2vw,40px);line-height:1.05;margin:0 0 4px}
+.shop-sub{margin:0;color:var(--muted);font-size:14px}
+.shop-menu{position:relative}
+.shop-more{min-width:44px;min-height:44px;justify-content:center}
+.shop-more svg{width:20px;height:20px;fill:currentColor}
+.shop-pop{position:absolute;right:0;top:50px;z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-width:250px;overflow:hidden}
+.shop-pop button{display:block;width:100%;text-align:left;padding:11px 14px;min-height:48px;font-weight:600;color:var(--ink);border-top:1px solid var(--line-soft)}
+.shop-pop button:first-child{border-top:none}
+.shop-pop button:hover{background:var(--accent-soft)}
+.shop-pop span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.shop-add{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.shop-add input{flex:1 1 100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.shop-add select{flex:1 1 0;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
+.shop-add .btn{min-height:44px;padding:0 20px;font-size:15px}
+.shop-store{margin-top:22px;background:var(--surface);border:1px solid var(--line-soft);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.shop-store-head{display:flex;align-items:baseline;gap:10px;padding:12px 14px 10px;border-bottom:1px solid var(--line-soft)}
+.shop-store-head h2{font-family:"Fraunces",Georgia,serif;font-size:20px;font-weight:600;margin:0;flex:1}
+.shop-left{font-size:13px;color:var(--muted);font-weight:600}
+.shop-items{padding:6px}
+.shop-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;padding:8px 10px;border-radius:10px;color:var(--ink)}
+.shop-item:hover{background:var(--surface-2)}
+.shop-box{flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--accent);display:grid;place-items:center}
+.shop-box svg{width:15px;height:15px;stroke:var(--ground);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.shop-item[aria-checked="true"] .shop-box{background:var(--accent)}
+.shop-item[aria-checked="true"] .shop-box svg{opacity:1}
+.shop-name{flex:1;font-size:16px}
+.shop-name small{display:block;font-size:13px;color:var(--muted)}
+.shop-item[aria-checked="true"] .shop-name{color:var(--done);text-decoration:line-through}
+.shop-who{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;display:grid;place-items:center}
+.shop-pile{font-size:13px;font-weight:700;color:var(--muted);margin:10px 10px 2px}
+.shop-none{color:var(--muted);font-size:14px;padding:10px}
+.shop-store.is-empty{box-shadow:none;background:transparent}
+.shop-store.is-empty .shop-store-head{border-bottom:none;padding:8px 14px}
+.shop-store.is-empty h2{font-size:16px;color:var(--muted)}
+.shop-empty{margin:28px 0;padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.shop-undo{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--ground);border-radius:10px;padding:8px 8px 8px 16px;box-shadow:var(--shadow);max-width:calc(100% - 32px)}
+.shop-undo .btn{background:transparent;color:var(--ground);border-color:currentColor;min-height:38px;font-weight:700}
+#viewShop{padding-bottom:80px}
+.shop-claim{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;color:var(--ink-2);background:transparent}
+.shop-claim .shop-who{width:20px;height:20px;font-size:11px}
+.shop-claim.none{border-style:dashed;border-color:var(--accent);color:var(--accent)}
+.shop-claim.ro{cursor:default}
+.shop-store-head{flex-wrap:wrap;align-items:center}
+.shop-store.folded .shop-store-head{border-bottom:none}
+.shop-editbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 6px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);color:var(--ink-2);font-size:14px}
+.shop-editbar .btn{min-height:44px;padding:0 18px}
+.shop-erow{display:flex;align-items:center;gap:6px;min-height:56px;padding:4px 6px;border-radius:10px;background:var(--surface)}
+.shop-erow + .shop-erow{border-top:1px solid var(--line-soft)}
+.shop-grip{flex:none;min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--muted);cursor:grab;touch-action:none}
+.shop-grip svg{width:22px;height:22px;fill:currentColor}
+.shop-mv,.shop-del{flex:none;min-width:42px;min-height:44px;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:17px;color:var(--ink-2)}
+.shop-mv:disabled{opacity:.3}
+.shop-del{color:var(--danger);font-size:22px}
+.shop-item{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:background-color 450ms ease,transform 450ms ease}
+.shop-item.holding{background:var(--surface-2);transform:scale(.98)}
+.shop-dragrow.dragging{background:var(--surface-2);outline:2px dashed var(--line);outline-offset:-2px;border-radius:10px;transform:none;transition:none}
+.shop-dragrow.dragging > *{opacity:.3;filter:grayscale(1)}
+.shop-ghost{position:fixed;z-index:60;margin:0;pointer-events:none;background:var(--surface);border:1px solid var(--accent);border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.22),0 3px 8px rgba(0,0,0,.12);display:flex;align-items:center;gap:12px;padding:8px 10px;color:var(--ink);will-change:transform;animation:shop-lift 140ms ease-out}
+.shop-ghost.landing{box-shadow:0 2px 6px rgba(0,0,0,.1)}
+@keyframes shop-lift{from{box-shadow:0 1px 2px rgba(0,0,0,.1)}}
+body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
+.shop-tmp{min-height:56px}
+.shop-hint{font-size:13px;color:var(--muted);margin:4px 0 0}
+.shop-store.drop-into{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft),var(--shadow)}
+.shop-addstore{width:100%;justify-content:center;min-height:48px;margin-top:22px;border-style:dashed;color:var(--accent);font-weight:700;font-size:15px;background:transparent}
+.shop-newstore{margin-top:22px}
+.shop-newstore input{flex:1 1 100%}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
@@ -831,6 +903,12 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
       <p class="eyebrow brandline"><img src="icons/logo.svg" alt="" width="28" height="28"><span data-brand="name">Provender</span><span aria-hidden="true">&middot;</span>Weekly grocery list</p>
       <h1>Pick this week&rsquo;s meals. Get one list, sorted by store.</h1>
       <div class="tiles">
+        <div class="tile tile-hero tile-wide">
+          <button type="button" class="tile-main" id="shopTile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/></svg>
+            <b>Shopping list</b><span id="shopTileSub">Add anything, any day</span>
+          </button>
+        </div>
         <div class="tile">
           <button type="button" class="tile-main" id="recipesTile">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h7"/></svg>
@@ -838,10 +916,10 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
           </button>
           <button type="button" class="tile-sub" id="addRecipeTile">+ Add recipe</button>
         </div>
-        <div class="tile tile-hero">
+        <div class="tile">
           <button type="button" class="tile-main" id="listTile">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
-            <b id="listTileTitle">Make a list</b><span id="listTileSub">Pick meals, get one list by store</span>
+            <b id="listTileTitle">Meal plan</b><span id="listTileSub">Pick this week’s meals</span>
           </button>
           <button type="button" class="tile-sub" id="newListBtn" hidden>Start a new list</button>
         </div>
@@ -880,6 +958,45 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
       <a href="https://github.com/rrabil/store-run">Source on GitHub</a>
       <a href="docs/">Documentation</a>
     </p>
+  </div>
+
+  <!-- ===== Shopping list ===== -->
+  <div id="viewShop" hidden>
+    <div class="shop-head">
+      <div>
+        <h1>Shopping list</h1>
+        <p class="shop-sub" id="shopSub">Shared with everyone signed in</p>
+      </div>
+      <div class="shop-menu">
+        <button type="button" class="btn shop-more" id="shopMore" aria-haspopup="true" aria-expanded="false" aria-label="More options">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+        </button>
+        <div class="shop-pop" id="shopPop" hidden>
+          <button type="button" id="shopCopyKeep">Copy for Google Keep<span>Only if you want a Keep note too</span></button>
+          <button type="button" id="shopEdit">Edit list<span>Remove items, or reorder with arrows</span></button>
+          <button type="button" id="shopNewStore">Add a store<span>Like Whole Foods or Food Lion</span></button>
+          <button type="button" id="shopClearGot">Clear got items<span>Removes everything ticked and resets who’s going where</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="shop-editbar" id="shopEditBar" hidden>
+      <span>Drag an item by its handle, or use the arrows, to reorder it or move it to another store. The app remembers the spot next time. Ticking is paused while you edit.</span>
+      <button type="button" class="btn btn-primary" id="shopEditDone">Done</button>
+    </div>
+    <form class="shop-add" id="shopAdd" autocomplete="off">
+      <label class="sr-only" for="shopAddName">Add an item</label>
+      <input id="shopAddName" type="text" placeholder="Add an item…" enterkeyhint="done">
+      <label class="sr-only" for="shopAddStore">Store</label>
+      <select id="shopAddStore"></select>
+      <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+    <p class="shop-hint" id="shopHint">Tip: press and hold an item to drag it into the order you shop.</p>
+    <div id="shopStoreSlot"></div>
+    <div id="shopBody"></div>
+    <div class="shop-undo" id="shopUndo" role="status" aria-live="polite" hidden>
+      <span id="shopUndoText"></span>
+      <button type="button" class="btn" id="shopUndoBtn">Undo</button>
+    </div>
   </div>
 
   <!-- ===== Pick meals ===== -->
@@ -1051,7 +1168,7 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
     <button type="button" class="btn" id="reopenList">Reopen this list</button>
   </div>
 
-  <p class="lede">This is the <b>draft</b> for review, not your shopping list. Everything starts on the list — switch off what you don't need, fix any names or quantities, add what's missing. When it looks right, use the Copy for Keep panel at the bottom to paste into the Keep note you share with your wife.</p>
+  <p class="lede">This is the <b>draft</b> for review, not your shopping list. Everything starts on the list — switch off what you don't need, fix any names or quantities, add what's missing. When it looks right, send it to the shopping list at the bottom. Copy for Keep is still there if you want a Keep note too.</p>
 
   <div class="toolbar">
     <button class="btn" id="changeMeals">&lsaquo; Change meals</button>
@@ -1080,6 +1197,14 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
     <ul id="notesList"></ul>
   </section>
 
+  <section class="keep-panel send-panel" id="sendPanel">
+    <h2>Send to the shopping list</h2>
+    <p>Adds the items you've kept to the shopping list you share, store by store. Anything already on it isn't added twice.</p>
+    <div class="keep-grid">
+      <button class="btn btn-primary" id="sendToShop">Send to shopping list</button>
+    </div>
+  </section>
+
   <section class="keep-panel">
     <h2>Copy for Keep</h2>
     <p>Copies only the items you've kept (checked), formatted for pasting into a new Google Keep note — one item per line, each store wrapped in <code>----LIKE-THIS----</code>. If a full-list paste ever lands as a single Keep item again, copy one store at a time instead with the buttons next to each store heading above.</p>
@@ -1101,6 +1226,7 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
 <script src="js/list-engine.js"></script>
 <script src="js/aisle-suggest.js"></script>
 <script src="js/recipe-tools.js"></script>
+<script src="js/shopping-list.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/sync.js"></script>
 <script>
@@ -2073,6 +2199,7 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
         reloadLibrary();
         aisleSyncWatch();
         planSyncWatch();
+        shopSyncWatch();
       });
     }).catch(function(){
       setSync("local", "Offline: saved to browser");
@@ -2273,9 +2400,9 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
 
   /* ---------- screens: home -> pick -> staples -> review ---------- */
 
-  var VIEWS = ["home","pick","staples","review","recipes","add","edit"];
+  var VIEWS = ["home","pick","staples","review","recipes","add","edit","shop"];
   var VIEW_IDS = { home:"viewHome", pick:"viewPick", staples:"viewStaples", review:"viewReview",
-    recipes:"viewRecipes", add:"viewAdd", edit:"viewEdit" };
+    recipes:"viewRecipes", add:"viewAdd", edit:"viewEdit", shop:"viewShop" };
   var LIST_VIEWS = { pick:1, staples:1, review:1 };
   var view = "home";
   var library = null;
@@ -2429,6 +2556,8 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
     if(name === "recipes") enterRecipes();
     if(name === "add" && !document.getElementById("addText").value && window.matchMedia && matchMedia("(pointer:fine)").matches) document.getElementById("addLink").focus();   // not on phones: the keyboard would cover the photo button
     if(name === "edit") enterEdit();
+    if(name === "shop") enterShop();
+    if(name !== "shop") hideShopUndo();
     window.scrollTo(0, 0);
   }
 
@@ -2444,7 +2573,7 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
     var badge = document.getElementById("sampleBadge");
     var txt = "", fresh = false;
     if(view === "review" && state && state.sample){ txt = "Sample data"; fresh = true; }
-    else if(view !== "home" && view !== "review" && library && library.isSample){ txt = "Sample recipes"; }
+    else if(view !== "home" && view !== "review" && view !== "shop" && library && library.isSample){ txt = "Sample recipes"; }
     badge.hidden = !txt;
     document.getElementById("sampleBadgeText").textContent = txt;
     document.getElementById("startFresh").hidden = !fresh;
@@ -2462,11 +2591,15 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
     document.getElementById("recipesTileSub").textContent = library
       ? n + (n === 1 ? " recipe" : " recipes") + " · browse and edit" : "Browse and edit your recipes";
     var cur = listInProgress();
-    document.getElementById("listTileTitle").textContent = cur ? "Continue this week" : "Make a list";
+    document.getElementById("listTileTitle").textContent = "Meal plan";
     document.getElementById("listTileSub").textContent = cur === "review"
       ? (state.week || "This week’s list") + " · " + state.items.length + " items"
       : cur === "pick" ? livePicks().length + (livePicks().length === 1 ? " meal" : " meals") + " picked so far"
-      : "Pick meals, get one list by store";
+      : "Pick this week’s meals";
+    var toGet = shopList().filter(function(i){ return !i.got; }).length;
+    document.getElementById("shopTileSub").textContent = toGet
+      ? toGet + " to get" + (cloud.user ? " · shared" : "")
+      : "Nothing to get yet · add anything, any day";
     document.getElementById("newListBtn").hidden = !cur;
     document.getElementById("homeSampleNote").hidden = !(library && library.isSample);
     renderCloudCard();
@@ -3796,6 +3929,667 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
     setSync("saved", "Loaded");
     cloudWatch();
   }
+
+  /* ---------- shared shopping list (js/shopping-list.js) ----------
+     Signed in: one Firestore document per item, so two people ticking at once never
+     overwrite each other. Signed out: kept in this browser only. */
+
+  var SL = window.StoreRunShopping;
+  var SHOP_KEY = "storerun_shoplist";
+  var SHOP_MAPS_KEY = "storerun_shopmaps";
+  var shop = { items:{}, unsub:null, mapUnsubs:[], undo:null, undoTimer:null,
+    maps:{ stores:{}, claims:{}, order:{} }, editing:false, open:{}, addingStore:false };
+
+  function shopLocalLoad(){
+    try { shop.items = JSON.parse(localStorage.getItem(SHOP_KEY) || "{}") || {}; } catch(e){ shop.items = {}; }
+    var m = null;
+    try { m = JSON.parse(localStorage.getItem(SHOP_MAPS_KEY) || "null"); } catch(e){}
+    shop.maps = { stores:(m && m.stores) || {}, claims:(m && m.claims) || {}, order:(m && m.order) || {} };
+  }
+  function shopMapsLocalSave(){
+    try { localStorage.setItem(SHOP_MAPS_KEY, JSON.stringify(shop.maps)); } catch(e){}
+  }
+
+  /* Change keys of one settings map (stores, claims, order); null removes a key. */
+  function shopMapSet(which, entries){
+    var keys = Object.keys(entries);
+    if(!keys.length) return;
+    keys.forEach(function(k){
+      if(entries[k] == null) delete shop.maps[which][k]; else shop.maps[which][k] = entries[k];
+    });
+    if(cloud.user) StoreRunSync.saveShopMap(which, entries).catch(function(){ showToast("Couldn’t save to the shared list. Check your connection."); });
+    else shopMapsLocalSave();
+    shopRefresh();
+  }
+  function shopLocalSave(){
+    try { localStorage.setItem(SHOP_KEY, JSON.stringify(shop.items)); } catch(e){}
+  }
+  function shopList(){ return Object.keys(shop.items).map(function(k){ return shop.items[k]; }); }
+
+  /* First name of whoever is signed in, for "got by" and "added by". */
+  function shopWho(){
+    var u = cloud.user;
+    if(!u) return "";
+    var n = (u.displayName || u.email || "").trim();
+    return n.split(/[\s@]/)[0];
+  }
+
+  function shopWrite(items){
+    if(!items.length) return;
+    items.forEach(function(it){ shop.items[it.id] = it; });
+    if(cloud.user) StoreRunSync.saveShopItems(items).catch(function(){ showToast("Couldn’t save to the shared list. Check your connection."); });
+    else shopLocalSave();
+    shopRefresh();
+  }
+
+  function shopRemove(ids){
+    if(!ids.length) return;
+    ids.forEach(function(id){ delete shop.items[id]; });
+    if(cloud.user) StoreRunSync.deleteShopItems(ids).catch(function(){ showToast("Couldn’t save to the shared list. Check your connection."); });
+    else shopLocalSave();
+    shopRefresh();
+  }
+
+  function shopRefresh(){
+    if(view === "shop") renderShop();
+    if(view === "home") renderHome();
+  }
+
+  /* Follow the shared list live. Anything added while signed out moves into it once. */
+  function shopSyncWatch(){
+    if(shop.unsub){ shop.unsub(); shop.unsub = null; }
+    shop.mapUnsubs.forEach(function(u){ u(); });
+    shop.mapUnsubs = [];
+    if(!cloud.user || !StoreRunSync.watchShopItems){ shopLocalLoad(); shopRefresh(); return; }
+    shopLocalLoad();
+    var local = shopList();
+    if(local.length){
+      StoreRunSync.saveShopItems(local).then(function(){
+        try { localStorage.removeItem(SHOP_KEY); } catch(e){}
+      }).catch(function(){});
+    }
+    ["stores", "claims", "order"].forEach(function(which){
+      var m = shop.maps[which];
+      if(Object.keys(m).length) StoreRunSync.saveShopMap(which, m).catch(function(){});
+      shop.mapUnsubs.push(StoreRunSync.watchShopMap(which, function(map){
+        shop.maps[which] = map;
+        shopRefresh();
+      }, function(){}));
+    });
+    try { localStorage.removeItem(SHOP_MAPS_KEY); } catch(e){}
+    shop.unsub = StoreRunSync.watchShopItems(function(map){
+      shop.items = map;
+      shopRefresh();
+    }, function(){ showToast("Couldn’t load the shared shopping list"); });
+  }
+
+  /* Stores you added, oldest first, after the library's own. */
+  function addedStores(){
+    var m = shop.maps.stores;
+    return Object.keys(m).sort(function(a, b){ return ((m[a] && m[a].at) || 0) - ((m[b] && m[b].at) || 0); });
+  }
+  function shopStores(){
+    var base = storeOrder().slice();
+    addedStores().forEach(function(s){ if(base.indexOf(s) === -1) base.push(s); });
+    return SL.storesFor(shopList(), base);
+  }
+  function shopRoutingGroups(){
+    return SL.group(shopList(), shopStores(), library && library.routing, shop.maps.order);
+  }
+
+  function shopUndo(text, fn){
+    shop.undo = fn;
+    document.getElementById("shopUndoText").textContent = text;
+    document.getElementById("shopUndo").hidden = false;
+    clearTimeout(shop.undoTimer);
+    shop.undoTimer = setTimeout(hideShopUndo, 5000);
+  }
+  function hideShopUndo(){
+    shop.undo = null;
+    var u = document.getElementById("shopUndo");
+    if(u) u.hidden = true;
+  }
+
+  var NEW_STORE = "\u0000new";
+
+  function shopFillStores(guess){
+    var sel = document.getElementById("shopAddStore");
+    var cur = sel.value;
+    sel.innerHTML = "";
+    shopStores().forEach(function(st){
+      var o = el("option", null, st);
+      o.value = st;
+      sel.appendChild(o);
+    });
+    var add = el("option", null, "+ Add a store…");
+    add.value = NEW_STORE;
+    sel.appendChild(add);
+    if(cur === NEW_STORE) cur = "";
+    sel.value = guess || cur || sel.options[0] && sel.options[0].value;
+    sel.setAttribute("data-last", sel.value);
+  }
+
+  /* Guess the aisle the same way the list does, then the store the library uses for it. */
+  function shopGuess(name){
+    var section = (suggestAisle(name) || {}).section || "OTHER";
+    var store = RT.storeForSection(allRecipes(), section, storeOrder()) || storeOrder()[0];
+    return { section:section, store:store };
+  }
+
+  function enterShop(){
+    shop.editing = false;
+    shop.addingStore = false;
+    document.getElementById("shopPop").hidden = true;
+    document.getElementById("shopMore").setAttribute("aria-expanded", "false");
+    renderShop();
+    loadLibrary().then(renderShop).catch(function(){});
+  }
+
+  function shopItemButton(it){
+    var b = el("button", "shop-item" + (it.got ? "" : " shop-dragrow"));
+    b.setAttribute("data-id", it.id);
+    b.type = "button";
+    b.setAttribute("role", "checkbox");
+    b.setAttribute("aria-checked", it.got ? "true" : "false");
+    var box = el("span", "shop-box");
+    box.appendChild(tickSvg());
+    b.appendChild(box);
+    var nm = el("span", "shop-name", it.name);
+    var sub = [it.qty, it.note].filter(Boolean).join(" · ");
+    if(sub) nm.appendChild(el("small", null, sub));
+    b.appendChild(nm);
+    if(it.got && it.got.by){
+      var w = el("span", "shop-who", it.got.by.charAt(0).toUpperCase());
+      w.title = "Got by " + it.got.by;
+      w.setAttribute("aria-label", "got by " + it.got.by);
+      b.appendChild(w);
+    }
+    b.addEventListener("click", function(){
+      if(Date.now() - (shop.dragEndedAt || 0) < 80) return;   /* the click that ends a drag, not a tap */
+      var was = it.got;
+      var next = JSON.parse(JSON.stringify(it));
+      next.got = was ? null : { by:shopWho(), at:Date.now() };
+      shopWrite([next]);
+      shopUndo((was ? "Unticked " : "Got ") + it.name + ".", function(){
+        var back = JSON.parse(JSON.stringify(next));
+        back.got = was;
+        shopWrite([back]);
+      });
+    });
+    return b;
+  }
+
+  var GRIP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
+
+  function shopIconBtn(cls, label, html, fn){
+    var b = el("button", cls);
+    b.type = "button";
+    b.setAttribute("aria-label", label);
+    b.innerHTML = html;
+    b.addEventListener("click", fn);
+    return b;
+  }
+
+  function shopEditRow(it, k, n, store){
+    var row = el("div", "shop-erow shop-dragrow");
+    row.setAttribute("data-id", it.id);
+    var grip = shopIconBtn("shop-grip", "Drag to reorder " + it.name, GRIP, function(){});
+    grip.setAttribute("data-grip", it.id);
+    row.appendChild(grip);
+    var nm = el("span", "shop-name", it.name);
+    var sub = [it.qty, it.note].filter(Boolean).join(" · ");
+    if(sub) nm.appendChild(el("small", null, sub));
+    row.appendChild(nm);
+    var up = shopIconBtn("shop-mv", "Move " + it.name + " up", "&uarr;", function(){ shopStep(it, store, -1); });
+    var dn = shopIconBtn("shop-mv", "Move " + it.name + " down", "&darr;", function(){ shopStep(it, store, 1); });
+    up.disabled = k === 0; dn.disabled = k === n - 1;
+    row.appendChild(up); row.appendChild(dn);
+    row.appendChild(shopIconBtn("shop-del", "Remove " + it.name, "&times;", function(){
+      var copy = JSON.parse(JSON.stringify(it));
+      shopRemove([it.id]);
+      shopUndo("Removed " + it.name + ".", function(){ shopWrite([copy]); });
+    }));
+    return row;
+  }
+
+  /* Put item before/after target (or at the end of store), save its store if it changed,
+     and remember every spot in that store for next time. */
+  function shopMove(id, targetId, side, store){
+    var it = shop.items[id];
+    if(!it) return;
+    var g = shopRoutingGroups().filter(function(x){ return x.store === store; })[0];
+    var order = (g ? g.need : []).filter(function(x){ return x.id !== id; });
+    var at = order.length;
+    if(targetId){
+      for(var i = 0; i < order.length; i++) if(order[i].id === targetId){ at = side === "after" ? i + 1 : i; break; }
+    }
+    var moved = it;
+    if(it.store !== store){
+      moved = JSON.parse(JSON.stringify(it));
+      moved.store = store;
+      shopWrite([moved]);
+    }
+    order.splice(at, 0, moved);
+    shopMapSet("order", SL.ranksFor(store, order));
+  }
+
+  function shopStep(it, store, dir){
+    var g = shopRoutingGroups().filter(function(x){ return x.store === store; })[0];
+    var xs = g ? g.need : [];
+    var k = xs.map(function(x){ return x.id; }).indexOf(it.id);
+    var t = xs[k + dir];
+    if(!t) return;
+    shopMove(it.id, t.id, dir < 0 ? "before" : "after", store);
+    var b = document.querySelector('.shop-erow[data-id="' + it.id + '"] .shop-mv:' + (dir < 0 ? "first-of-type" : "last-of-type"));
+    if(b && !b.disabled) b.focus();
+  }
+
+  function claimControl(store){
+    var c = shop.maps.claims[store];
+    var me = shopWho();
+    if(c && c.by && me && c.by !== me){
+      var span = el("span", "shop-claim ro");
+      span.appendChild(el("span", "shop-who", c.by.charAt(0).toUpperCase()));
+      span.appendChild(document.createTextNode(c.by + " is going"));
+      return span;
+    }
+    var b = el("button", "shop-claim" + (c ? "" : " none"));
+    b.type = "button";
+    if(c){
+      b.appendChild(el("span", "shop-who", (me || "Y").charAt(0).toUpperCase()));
+      b.appendChild(document.createTextNode("You’re going"));
+      b.setAttribute("aria-label", "You’re going to " + store + ". Tap to undo");
+    } else b.textContent = "I’ll go";
+    b.addEventListener("click", function(){
+      var e = {};
+      e[store] = c ? null : { by: me || "You", at: Date.now() };
+      shopMapSet("claims", e);
+    });
+    return b;
+  }
+
+  function renderShop(){
+    var host = document.getElementById("shopBody");
+    host.innerHTML = "";
+    var list = shopList();
+    var ed = shop.editing;
+    var toGet = list.filter(function(i){ return !i.got; }).length;
+    document.getElementById("shopSub").textContent = (toGet ? toGet + " to get" : "Nothing to get") +
+      (cloud.user ? " · shared with everyone signed in" : " · on this device only (sign in to share)");
+    document.getElementById("shopEditBar").hidden = !ed;
+    document.getElementById("shopAdd").hidden = ed;
+    document.getElementById("shopHint").hidden = ed || !list.some(function(i){ return !i.got; });
+    if(document.activeElement !== document.getElementById("shopAddName")) shopFillStores();
+    if(!list.length && !addedStores().length){
+      host.appendChild(el("div", "shop-empty", "Nothing on the list yet. Add something above, or send your meal plan from its Review step."));
+    } else {
+      var me = shopWho();
+      var added = addedStores();
+      shopRoutingGroups().forEach(function(g){
+        var has = g.need.length || g.got.length;
+        var c = shop.maps.claims[g.store];
+        var fold = !ed && has && (shop.open[g.store] !== undefined ? !shop.open[g.store] : !!(c && c.by && me && c.by !== me));
+        var box = el("section", "shop-store" + (has || ed ? "" : " is-empty") + (fold ? " folded" : ""));
+        box.setAttribute("data-store", g.store);
+        var head = el("div", "shop-store-head");
+        head.appendChild(el("h2", null, g.store));
+        head.appendChild(el("span", "shop-left", g.need.length ? g.need.length + " left" : (g.got.length ? "done" : "empty")));
+        if(!ed && has) head.appendChild(claimControl(g.store));
+        if(!ed && has){
+          var t = el("button", "shop-claim", fold ? "Expand" : "Collapse");
+          t.type = "button";
+          t.setAttribute("aria-expanded", fold ? "false" : "true");
+          t.addEventListener("click", function(){ shop.open[g.store] = fold; renderShop(); });
+          head.appendChild(t);
+        }
+        if(ed && !has && added.indexOf(g.store) !== -1){
+          var rm = el("button", "shop-claim", "Remove store");
+          rm.type = "button";
+          rm.addEventListener("click", function(){
+            var was = shop.maps.stores[g.store], e = {};
+            e[g.store] = null;
+            shopMapSet("stores", e);
+            shopUndo("Removed " + g.store + ".", function(){ var b2 = {}; b2[g.store] = was; shopMapSet("stores", b2); });
+          });
+          head.appendChild(rm);
+        }
+        box.appendChild(head);
+        if(ed){
+          var eb = el("div", "shop-items");
+          g.need.forEach(function(it, k){ eb.appendChild(shopEditRow(it, k, g.need.length, g.store)); });
+          if(!g.need.length) eb.appendChild(el("div", "shop-none shop-drop", "Drop items here"));
+          box.appendChild(eb);
+        } else if(has && !fold){
+          var items = el("div", "shop-items");
+          g.need.forEach(function(it){ items.appendChild(shopItemButton(it)); });
+          if(!g.need.length) items.appendChild(el("div", "shop-none", "All done here."));
+          if(g.got.length){
+            items.appendChild(el("div", "shop-pile", "Got it (" + g.got.length + ")"));
+            g.got.forEach(function(it){ items.appendChild(shopItemButton(it)); });
+          }
+          box.appendChild(items);
+        }
+        host.appendChild(box);
+      });
+    }
+    if(ed){ document.getElementById("shopStoreSlot").innerHTML = ""; return; }
+    var slot = document.getElementById("shopStoreSlot");
+    slot.innerHTML = "";
+    if(shop.addingStore){
+      var f = el("form", "shop-add shop-newstore");
+      f.setAttribute("autocomplete", "off");
+      var lab = el("label", "sr-only", "New store name");
+      lab.htmlFor = "shopStoreName";
+      var inp = el("input");
+      inp.id = "shopStoreName";
+      inp.type = "text";
+      inp.placeholder = "New store, like Whole Foods";
+      var ok = el("button", "btn btn-primary", "Add store"); ok.type = "submit";
+      var no = el("button", "btn", "Cancel"); no.type = "button";
+      no.addEventListener("click", function(){ shop.addingStore = false; renderShop(); });
+      f.appendChild(lab); f.appendChild(inp); f.appendChild(ok); f.appendChild(no);
+      var fromPicker = shop.addingStore === "top";
+      f.addEventListener("submit", function(ev){
+        ev.preventDefault();
+        var nm = inp.value.trim().replace(/\s+/g, " ");
+        if(!nm) return;
+        var exists = shopStores().filter(function(x){ return x.toLowerCase() === nm.toLowerCase(); })[0];
+        shop.addingStore = false;
+        if(!exists){
+          var e = {};
+          e[nm] = { by: shopWho(), at: Date.now() };
+          shopMapSet("stores", e);
+        } else renderShop();
+        if(fromPicker){
+          shop.pickedStore = true;
+          shopFillStores(exists || nm);
+          document.getElementById("shopAddName").focus();
+        }
+        showToast(exists ? exists + " is already a store" : "Added " + nm + (fromPicker ? "" : ". Pick it when you add an item."));
+      });
+      (fromPicker ? slot : host).appendChild(f);
+      inp.focus();
+    } else {
+      var add = el("button", "btn shop-addstore", "+ Add a store");
+      add.type = "button";
+      add.addEventListener("click", function(){ shop.addingStore = "bottom"; renderShop(); });
+      host.appendChild(add);
+    }
+  }
+
+  /* Drag to reorder (mouse, touch or pen). The picked-up item lifts off the list as a
+     floating copy that follows the pointer and tilts with the motion. Its old row turns
+     into a grayed-out placeholder that moves to wherever it would land, and the other
+     items slide out of the way. */
+  var shopDrag = null;
+  var shopBody = document.getElementById("shopBody");
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function shopRows(){ return Array.prototype.slice.call(shopBody.querySelectorAll(".shop-dragrow")); }
+  /* Slide rows from where they were to where they are now (FLIP). */
+  function shopSlide(before){
+    shopRows().forEach(function(n){
+      if(n === shopDrag.row) return;
+      var was = before.get(n);
+      n.style.transition = "none";
+      n.style.transform = "";
+      if(was == null || REDUCED) return;
+      var dy = was - n.getBoundingClientRect().top;
+      if(Math.abs(dy) < 1) return;
+      n.style.transform = "translateY(" + dy + "px)";
+      n.getBoundingClientRect();
+      n.style.transition = "transform 220ms cubic-bezier(.2,.8,.2,1)";
+      n.style.transform = "";
+    });
+  }
+  function shopPlace(parent, ref){
+    var ph = shopDrag.row;
+    if(ph.parentNode === parent && (ph.nextSibling === ref || ph === ref)) return;
+    var before = new Map();
+    shopRows().forEach(function(n){ before.set(n, n.getBoundingClientRect().top); });
+    parent.insertBefore(ph, ref);
+    shopSlide(before);
+  }
+  /* Where the placeholder should go for a pointer at (x, y). */
+  function shopTrack(x, y){
+    var n = document.elementFromPoint(x, y);
+    if(!n || !n.closest) return;
+    var box = n.closest(".shop-store");
+    shopBody.querySelectorAll(".drop-into").forEach(function(b){ if(b !== box) b.classList.remove("drop-into"); });
+    if(!box) return;
+    var row = n.closest(".shop-dragrow");
+    if(row === shopDrag.row) return;
+    if(row){
+      var r = row.getBoundingClientRect();
+      shopPlace(row.parentNode, y < r.top + r.height / 2 ? row : row.nextSibling);
+      return;
+    }
+    if(box.contains(shopDrag.row)) return;
+    var list = box.querySelector(".shop-items");
+    if(!list){ list = el("div", "shop-items shop-tmp"); box.appendChild(list); }
+    var stop = list.querySelector(".shop-none,.shop-pile");
+    shopPlace(list, stop);
+    box.classList.add("drop-into");
+  }
+  function shopPickUp(row, pointerId, x, y){
+    var r = row.getBoundingClientRect();
+    var ghost = row.cloneNode(true);
+    ghost.classList.remove("shop-dragrow", "holding");
+    ghost.classList.add("shop-ghost");
+    ghost.removeAttribute("id");
+    ghost.removeAttribute("data-id");
+    ghost.setAttribute("aria-hidden", "true");
+    ghost.style.width = r.width + "px";
+    ghost.style.height = r.height + "px";
+    ghost.style.left = r.left + "px";
+    ghost.style.top = r.top + "px";
+    document.body.appendChild(ghost);
+    shopDrag = { id:row.getAttribute("data-id"), row:row, ghost:ghost, dx:x - r.left, dy:y - r.top,
+                 x:x, y:y, lastX:x, tilt:0, home:{ parent:row.parentNode, next:row.nextSibling }, raf:0 };
+    row.classList.remove("holding");
+    row.classList.add("dragging");
+    document.body.classList.add("shop-is-dragging");
+    try { row.setPointerCapture(pointerId); } catch(e){}
+    try { if(navigator.vibrate) navigator.vibrate(20); } catch(e){}
+    shopGhostFrame();
+  }
+  /* Ease the tilt toward the sideways speed, so the tile leans as it moves and settles
+     back when it stops. */
+  function shopGhostFrame(){
+    var d = shopDrag;
+    if(!d) return;
+    var v = d.x - d.lastX;
+    d.lastX = d.x;
+    var want = REDUCED ? 0 : 1.5 + Math.max(-6, Math.min(6, v * 0.9));
+    d.tilt += (want - d.tilt) * 0.2;
+    d.ghost.style.transform = "translate(" + (d.x - d.dx - parseFloat(d.ghost.style.left)) + "px," +
+      (d.y - d.dy - parseFloat(d.ghost.style.top)) + "px) rotate(" + d.tilt.toFixed(2) + "deg) scale(1.03)";
+    d.raf = requestAnimationFrame(shopGhostFrame);
+  }
+  /* In Edit list the handle drags at once. On the list itself, press and hold a row
+     (finger or mouse) to pick it up; a quick tap still ticks it, and moving before the
+     hold ends scrolls the page as usual. While holding, the row darkens to show the
+     hold is working. */
+  var shopHold = null;
+  var HOLD_MS = 450;
+  function cancelHold(){
+    if(shopHold){ clearTimeout(shopHold.timer); shopHold.row.classList.remove("holding"); shopHold = null; }
+  }
+  shopBody.addEventListener("pointerdown", function(ev){
+    if(shopDrag) return;
+    var g = ev.target.closest && ev.target.closest("[data-grip]");
+    if(g){
+      ev.preventDefault();
+      shopPickUp(g.closest(".shop-dragrow"), ev.pointerId, ev.clientX, ev.clientY);
+      return;
+    }
+    var row = ev.target.closest && ev.target.closest(".shop-item.shop-dragrow");
+    if(!row || shop.editing || (ev.button && ev.button !== 0)) return;
+    cancelHold();
+    row.classList.add("holding");
+    var id = ev.pointerId;
+    shopHold = { row:row, x:ev.clientX, y:ev.clientY, timer:setTimeout(function(){
+      var h = shopHold;
+      shopHold = null;
+      shopPickUp(row, id, h.x, h.y);
+    }, HOLD_MS) };
+  });
+  shopBody.addEventListener("contextmenu", function(ev){
+    if(ev.target.closest && ev.target.closest(".shop-dragrow")) ev.preventDefault();
+  });
+  /* Once a row is picked up, the finger moves it instead of scrolling the page. */
+  shopBody.addEventListener("touchmove", function(ev){ if(shopDrag) ev.preventDefault(); }, { passive:false });
+  shopBody.addEventListener("pointermove", function(ev){
+    if(shopHold){
+      if(Math.abs(ev.clientX - shopHold.x) > 8 || Math.abs(ev.clientY - shopHold.y) > 8) cancelHold();
+      else { shopHold.x = ev.clientX; shopHold.y = ev.clientY; }
+    }
+    if(!shopDrag) return;
+    shopDrag.x = ev.clientX;
+    shopDrag.y = ev.clientY;
+    shopTrack(ev.clientX, ev.clientY);
+    if(ev.clientY < 60) window.scrollBy(0, -14);
+    else if(ev.clientY > window.innerHeight - 60) window.scrollBy(0, 14);
+  });
+  function shopDragEnd(cancel){
+    if(!shopDrag) return;
+    var d = shopDrag;
+    cancelAnimationFrame(d.raf);
+    if(cancel) d.home.parent.insertBefore(d.row, d.home.next && d.home.next.parentNode === d.home.parent ? d.home.next : null);
+    /* Work out the landing spot from where the placeholder ended up. */
+    var box = d.row.closest(".shop-store");
+    var store = box && box.getAttribute("data-store");
+    var next = d.row.nextElementSibling, prev = d.row.previousElementSibling;
+    var target = null, side = "before";
+    if(next && next.classList.contains("shop-dragrow")) target = next.getAttribute("data-id");
+    else if(prev && prev.classList.contains("shop-dragrow")){ target = prev.getAttribute("data-id"); side = "after"; }
+    var moved = !cancel && (d.row.parentNode !== d.home.parent || d.row.nextSibling !== d.home.next);
+    shop.dragEndedAt = Date.now();
+    /* Drop the floating tile into the placeholder, then redraw the list. */
+    var r = d.row.getBoundingClientRect();
+    var g = d.ghost;
+    g.style.transition = REDUCED ? "none" : "transform 160ms ease-out, box-shadow 160ms ease-out";
+    g.style.transform = "translate(" + (r.left - parseFloat(g.style.left)) + "px," + (r.top - parseFloat(g.style.top)) + "px)";
+    g.classList.add("landing");
+    setTimeout(function(){
+      if(g.parentNode) g.parentNode.removeChild(g);
+      shopDrag = null;
+      document.body.classList.remove("shop-is-dragging");
+      shopBody.querySelectorAll(".drop-into").forEach(function(b){ b.classList.remove("drop-into"); });
+      d.row.classList.remove("dragging");
+      if(moved && store) shopMove(d.id, target, side, store);
+      else renderShop();
+    }, REDUCED ? 0 : 170);
+  }
+  shopBody.addEventListener("pointerup", function(){ cancelHold(); shopDragEnd(false); });
+  shopBody.addEventListener("pointercancel", function(){ cancelHold(); shopDragEnd(true); });
+
+  function setShopEditing(on){
+    shop.editing = on;
+    hideShopUndo();
+    renderShop();
+  }
+  document.getElementById("shopEdit").addEventListener("click", function(){ closeShopPop(); setShopEditing(true); });
+  document.getElementById("shopEditDone").addEventListener("click", function(){ setShopEditing(false); });
+  document.getElementById("shopNewStore").addEventListener("click", function(){
+    closeShopPop();
+    shop.editing = false;
+    shop.addingStore = "top";
+    renderShop();
+  });
+
+  document.getElementById("shopTile").addEventListener("click", function(){ go("shop"); });
+
+  document.getElementById("shopAddStore").addEventListener("change", function(ev){
+    var sel = ev.target;
+    if(sel.value !== NEW_STORE){ sel.setAttribute("data-last", sel.value); shop.pickedStore = true; return; }
+    sel.value = sel.getAttribute("data-last") || "";
+    shop.editing = false;
+    shop.addingStore = "top";
+    renderShop();
+  });
+
+  document.getElementById("shopAddName").addEventListener("input", function(ev){
+    var name = ev.target.value.trim();
+    if(name && !shop.pickedStore) shopFillStores(shopGuess(name).store);   /* never override a store you picked */
+  });
+
+  document.getElementById("shopAdd").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var input = document.getElementById("shopAddName");
+    var name = input.value.trim();
+    if(!name) return;
+    var store = document.getElementById("shopAddStore").value;
+    if(store === NEW_STORE) return;
+    var dup = SL.planMerge(shopList(), [{ name:name, store:store }]);
+    if(!dup.add.length){ showToast(name + " is already on the list at " + store); return; }
+    var it = SL.makeItem({ name:name, store:store, section:shopGuess(name).section }, shopWho());
+    shopWrite([it]);
+    shop.pickedStore = false;
+    input.value = "";
+    input.focus();
+    shopUndo("Added " + name + " to " + store + ".", function(){ shopRemove([it.id]); });
+  });
+
+  document.getElementById("shopUndoBtn").addEventListener("click", function(){
+    var fn = shop.undo;
+    hideShopUndo();
+    if(fn) fn();
+  });
+
+  function closeShopPop(){
+    document.getElementById("shopPop").hidden = true;
+    document.getElementById("shopMore").setAttribute("aria-expanded", "false");
+  }
+  document.getElementById("shopMore").addEventListener("click", function(){
+    var pop = document.getElementById("shopPop");
+    pop.hidden = !pop.hidden;
+    this.setAttribute("aria-expanded", pop.hidden ? "false" : "true");
+    if(!pop.hidden) pop.querySelector("button").focus();
+  });
+  document.addEventListener("click", function(ev){
+    if(!ev.target.closest || ev.target.closest(".shop-menu")) return;
+    closeShopPop();
+  });
+  document.getElementById("shopPop").addEventListener("keydown", function(ev){
+    if(ev.key === "Escape"){ closeShopPop(); document.getElementById("shopMore").focus(); }
+  });
+
+  document.getElementById("shopCopyKeep").addEventListener("click", function(){
+    closeShopPop();
+    copyText(SL.keepText(shopList(), shopStores(), library && library.routing, shop.maps.order), "Shopping list");
+  });
+
+  document.getElementById("shopClearGot").addEventListener("click", function(){
+    closeShopPop();
+    var got = shopList().filter(function(i){ return i.got; });
+    if(!got.length){ showToast("Nothing ticked yet"); return; }
+    var copies = JSON.parse(JSON.stringify(got));
+    var claims = JSON.parse(JSON.stringify(shop.maps.claims));
+    shopRemove(got.map(function(i){ return i.id; }));
+    var reset = {};
+    Object.keys(claims).forEach(function(k){ reset[k] = null; });
+    shopMapSet("claims", reset);
+    shopUndo("Cleared " + got.length + (got.length === 1 ? " item." : " items."), function(){ shopWrite(copies); shopMapSet("claims", claims); });
+  });
+
+  /* Review -> shopping list: the kept items join whatever is already there. */
+  document.getElementById("sendToShop").addEventListener("click", function(){
+    if(!state || !state.items.length) return;
+    if(state.sample){ showToast("This is sample data. Make your own list to send it."); return; }
+    var who = shopWho();
+    var incoming = state.items.filter(function(i){ return i.include; }).map(function(i){
+      return SL.makeItem({ name:i.name, qty:i.qty, note:i.note, store:i.store, section:i.section }, who);
+    });
+    if(!incoming.length){ showToast("Nothing is kept on this list"); return; }
+    var plan2 = SL.planMerge(shopList(), incoming);
+    shopWrite(plan2.add);
+    go("shop");
+    var msg = "Added " + plan2.add.length + (plan2.add.length === 1 ? " item" : " items") + " to the shopping list.";
+    if(plan2.skipped.length) msg += " " + plan2.skipped.length + " already on it.";
+    showToast(msg);
+  });
+
+  shopLocalLoad();
 
   function listParam(){
     try { return new URLSearchParams(location.search).get("list"); } catch(e){ return null; }

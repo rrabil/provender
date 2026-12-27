@@ -224,6 +224,58 @@
   function watchRecipes(cb, onError){ return watchKind("recipe", cb, onError); }
   function watchStaples(cb, onError){ return watchKind("staple", cb, onError); }
 
+  /* The household's shopping list: one document per item, "library/shop-<id>", holding the
+     item as JSON. One document each means Michele ticking bananas and Richard ticking eggs at
+     the same moment never overwrite each other. Under "library", so the existing Firestore
+     rules already cover them. */
+  function saveShopItems(items){
+    var batch = db.batch();
+    items.forEach(function(it){
+      batch.set(db.collection("library").doc("shop-" + it.id), {
+        kind: "shopitem",
+        id: it.id,
+        json: JSON.stringify(it),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+        updatedBy: (user && user.email) || ""
+      });
+    });
+    return batch.commit();
+  }
+
+  function deleteShopItems(ids){
+    var batch = db.batch();
+    ids.forEach(function(id){ batch.delete(db.collection("library").doc("shop-" + id)); });
+    return batch.commit();
+  }
+
+  /* cb({id: item}) on every change. */
+  function watchShopItems(cb, onError){ return watchKind("shopitem", cb, onError); }
+
+  /* Shopping list settings, each one document under "library" holding a map, merged in by
+     key like the aisle corrections, so two phones changing different keys never overwrite
+     each other: "shopStores" (stores you added), "shopClaims" (who's going to which store),
+     "shopOrder" (spots items were dragged to). entries: {key: value, or null to remove}. */
+  var SHOP_MAPS = { stores:"shopStores", claims:"shopClaims", order:"shopOrder" };
+
+  function saveShopMap(which, entries){
+    var map = {};
+    Object.keys(entries).forEach(function(k){
+      map[k] = entries[k] == null ? firebase.firestore.FieldValue.delete() : entries[k];
+    });
+    return db.collection("library").doc(SHOP_MAPS[which]).set({
+      map: map,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedBy: (user && user.email) || ""
+    }, { merge: true });
+  }
+
+  /* cb(map) on every change; {} before anything has been saved. */
+  function watchShopMap(which, cb, onError){
+    return db.collection("library").doc(SHOP_MAPS[which]).onSnapshot(function(snap){
+      cb((snap.exists && snap.data().map) || {});
+    }, onError || function(){});
+  }
+
   /* Read a recipe from photos or a link with the readRecipe server helper (functions/index.js).
      data: { photos: [{mimeType, data}] } or { url }. Resolves { name, description, ingredients[], sourceUrl }. */
   var fnReady = null;
@@ -244,6 +296,11 @@
 
   window.StoreRunSync = {
     readRecipe: readRecipe,
+    saveShopItems: saveShopItems,
+    deleteShopItems: deleteShopItems,
+    watchShopItems: watchShopItems,
+    saveShopMap: saveShopMap,
+    watchShopMap: watchShopMap,
     saveRecipe: saveRecipe,
     saveStaple: saveStaple,
     clearEdits: clearEdits,
