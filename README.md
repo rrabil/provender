@@ -39,6 +39,13 @@ what's being cooked, builds the week's JSON from `/private`, and hands back the 
   Google Keep expects, store by store. There's a whole-list copy button and a per-store copy
   button next to each store heading (Keep has choked on very long single pastes before).
 
+## The shopping list
+
+One standing list you shop from, grouped by store in aisle order. Add anything on any day,
+tick items off as you shop (with Undo), and send the week's Review list into it. When you're
+signed in it's shared live with your household and shows who got what; signed out it stays in
+this browser. **Copy for Google Keep** in its menu still makes a Keep-ready copy.
+
 ## Install on a phone or computer
 
 The app is a PWA: open the deployed GitHub Pages URL in Chrome or Safari and use **Install
@@ -54,13 +61,14 @@ config), `firestore.rules` (who may read/write).
 
 ## The flow
 
-1. **Home** has two main actions: **Recipes** (browse, add and edit your recipes) and
-   **Make a list** (which reads **Continue this week** while a list is in progress).
+1. **Home** has three actions: **Shopping list** (the list you shop from), **Recipes**
+   (browse, add and edit your recipes) and **Meal plan** (build this week's list).
 2. **Meals** is the recipe picker: tap recipes, and halve or double a batch.
 3. **Staples** lists what you buy most weeks, ticked. Untick what you don't need this week, and
    answer the few questions that change (is it an "on" week for the every-other-week bread, is
    the seasonal item in season). Add, edit or remove staples here too.
-4. **Review** is the editable list, with Copy for Keep. Staples are folded into one line at the
+4. **Review** is the editable list. **Send to shopping list** adds what you kept to the
+   shopping list; Copy for Keep is still there too. Staples are folded into one line at the
    top; they're still on the list. **Make staples** turns items you pick into staples.
 
 ### Staples are never listed twice

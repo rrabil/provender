@@ -224,6 +224,33 @@
   function watchRecipes(cb, onError){ return watchKind("recipe", cb, onError); }
   function watchStaples(cb, onError){ return watchKind("staple", cb, onError); }
 
+  /* The household's shopping list: one document per item, "library/shop-<id>", holding the
+     item as JSON. One document each means Michele ticking bananas and Richard ticking eggs at
+     the same moment never overwrite each other. Under "library", so the existing Firestore
+     rules already cover them. */
+  function saveShopItems(items){
+    var batch = db.batch();
+    items.forEach(function(it){
+      batch.set(db.collection("library").doc("shop-" + it.id), {
+        kind: "shopitem",
+        id: it.id,
+        json: JSON.stringify(it),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+        updatedBy: (user && user.email) || ""
+      });
+    });
+    return batch.commit();
+  }
+
+  function deleteShopItems(ids){
+    var batch = db.batch();
+    ids.forEach(function(id){ batch.delete(db.collection("library").doc("shop-" + id)); });
+    return batch.commit();
+  }
+
+  /* cb({id: item}) on every change. */
+  function watchShopItems(cb, onError){ return watchKind("shopitem", cb, onError); }
+
   /* Read a recipe from photos or a link with the readRecipe server helper (functions/index.js).
      data: { photos: [{mimeType, data}] } or { url }. Resolves { name, description, ingredients[], sourceUrl }. */
   var fnReady = null;
@@ -244,6 +271,9 @@
 
   window.StoreRunSync = {
     readRecipe: readRecipe,
+    saveShopItems: saveShopItems,
+    deleteShopItems: deleteShopItems,
+    watchShopItems: watchShopItems,
     saveRecipe: saveRecipe,
     saveStaple: saveStaple,
     clearEdits: clearEdits,
