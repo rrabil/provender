@@ -2,6 +2,20 @@
 
 All notable changes to this project are in this file. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-28
+
+### Added
+
+- Add a shared shopping list ([#15](https://github.com/rrabil/store-run/pull/15))
+
+### Changed
+
+- Move items into staples and stop listing them twice ([#12](https://github.com/rrabil/store-run/pull/12))
+
+### Fixed
+
+- Fix screens that fail to load right after an update ([#14](https://github.com/rrabil/store-run/pull/14))
+
 ## 2026-12-26
 
 ### Added
