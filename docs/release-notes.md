@@ -5,6 +5,20 @@ title: Release notes
 
 These notes list what changed in Provender, the weekly grocery list app. New entries appear in weeks when something changes. [Open the app](../).
 
+## Week of December 28, 2026
+
+### New
+
+- You can shop from a shared shopping list right in the app, and tick items off together, instead of pasting into Google Keep.
+
+### Improved
+
+- Items you move into your staples are no longer listed twice on your list.
+
+### Fixed
+
+- Fixed a problem where a screen could fail to load for a few minutes after an app update.
+
 ## Week of December 21, 2026
 
 ### New
