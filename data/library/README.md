@@ -1,6 +1,6 @@
 # Recipe library format
 
-Store Run's recipes, staples and store routing are kept as plain data files so that
+Provender's recipes, staples and store routing are kept as plain data files so that
 editing a recipe is an ordinary, reviewable change. This folder holds a **fictional
 starter library** (safe for a public repo). A real household keeps the same three files,
 in the same format, in a private folder that is never committed (`private/data/` in this

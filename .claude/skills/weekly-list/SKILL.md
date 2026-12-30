@@ -1,11 +1,11 @@
 ---
 name: weekly-list
-description: "Starts this week's Store Run grocery list end to end: makes sure the local app server is running, asks what's being cooked this week, builds the week's JSON from private/recipes.md + private/staples.md + private/store-routing.md, and hands back the exact URL to open and review. Use when the user wants to start, build, or generate this week's grocery list, or invokes /weekly-list."
+description: "Starts this week's Provender grocery list end to end: makes sure the local app server is running, asks what's being cooked this week, builds the week's JSON from private/recipes.md + private/staples.md + private/store-routing.md, and hands back the exact URL to open and review. Use when the user wants to start, build, or generate this week's grocery list, or invokes /weekly-list."
 ---
 
 # Weekly list
 
-Runs the Store Run weekly workflow (see `CLAUDE.md` for the full reference) without making
+Runs the Provender weekly workflow (see `CLAUDE.md` for the full reference) without making
 the user remember the steps. Do these in order.
 
 ## 1. Make sure the server is running

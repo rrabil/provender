@@ -15,7 +15,7 @@
    node scripts/build-brand.js --check   changes nothing; exits 1 if anything is out of date
    (the text files only; PNGs aren't compared).
 
-   The repository, localStorage keys (storerun_*) and code names (StoreRun*) keep the old
+   The localStorage keys (storerun_*) and code names (StoreRun*) keep the old
    name on purpose: renaming storage keys would lose saved lists. */
 "use strict";
 var fs = require("fs");

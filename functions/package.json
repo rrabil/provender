@@ -1,7 +1,7 @@
 {
   "name": "store-run-functions",
   "private": true,
-  "description": "Store Run server helpers: read a recipe from a photo or a link.",
+  "description": "Provender server helpers: read a recipe from a photo or a link.",
   "main": "index.js",
   "engines": {
     "node": "22"

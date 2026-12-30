@@ -1,6 +1,6 @@
 # Setting up shared lists (one-time, ~10 minutes)
 
-Until you do this, Store Run works exactly as before (one list per browser). After it, you and
+Until you do this, Provender works exactly as before (one list per browser). After it, you and
 your wife sign in with your Google accounts and each week's list syncs live between your phones
 and computers.
 
@@ -13,7 +13,7 @@ and computers.
 
 1. **Build > Authentication > Get started**.
 2. **Sign-in method > Google > Enable**, pick your email as the support email, **Save**.
-3. **Settings > Authorized domains > Add domain**: `rrabil.github.io` (the Pages site).
+3. **Settings > Authorized domains > Add domain**: `getprovender.app` (the live site).
    `localhost` is already there for testing.
 
 ## 3. Create the database
@@ -47,7 +47,7 @@ update the files in `private/data/` and use **Replace recipes** to re-upload.
 
 ## 6. Install on phones
 
-- **Android (Chrome):** open the Pages URL > menu > **Install app** / **Add to Home screen**.
+- **Android (Chrome):** open https://getprovender.app/ > menu > **Install app** / **Add to Home screen**.
 - **iPhone (Safari):** open the URL > Share > **Add to Home Screen**. Sign in with Google once
   from the installed icon. If the sign-in popup is blocked there, sign in once in Safari first.
 - Your wife does the same with her own Google account.
