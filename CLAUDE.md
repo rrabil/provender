@@ -6,11 +6,13 @@ Guidance for a Claude session generating Richard's weekly grocery list for Prove
 
 Provender (formerly Store Run; the name and icons come from `brand/`, see README) is a static web app (`index.html`) that shows Richard a draft weekly grocery list
 for review: he switches off what he doesn't need, edits names/quantities, adds what's
-missing, then uses the app's "Copy for Keep" button to get a paste-ready version for the
-Google Keep note he shares with his wife — the actual shopping list. The app never talks to
-a server; everything lives in a JSON file he imports and in his browser's localStorage.
+missing, then uses **Send to shopping list**. The app's **Shopping list** is the actual list he
+and his wife shop from. When they're signed in, it syncs live between their devices through
+Firebase; signed out, everything stays in the browser. **Copy for Keep** still makes a
+paste-ready Google Keep version, but it's optional. The live app is at https://getprovender.app/.
 
-**Your job most weeks: produce that JSON file.**
+**Your job most weeks: produce the draft list as a JSON file he can load.** (He can also build
+a list in the app himself, from **Meal plan**.)
 
 The public parts of this repo (`/data`, `index.html`) are generic — no household data.
 Richard's actual recipe library, staples list, and store routing live in `/private`, which
@@ -91,7 +93,7 @@ ask Richard for his recipes/staples/routing rather than assuming defaults.
 - `data/sample-week.json` — fake placeholder data only, used by the app before any real list
   is imported. Never overwrite this with real data.
 
-## Keep format, in brief
+## Keep format, in brief (optional copy)
 
 One item per line, no checkboxes/brackets/blank lines. Each store name on its own line
 wrapped in four hyphens (`----LIDL----`). Every store listed even if empty. Only items the

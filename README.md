@@ -3,10 +3,12 @@
 The live app is at https://getprovender.app/. It was first called Store Run, so some names in
 the code still say that (see [Name and icons](#name-and-icons)).
 
-A weekly grocery list "preflight" checklist. Review a generated list, edit or switch off
-items, then copy the result into Google Keep.
+A weekly grocery list app. Pick your meals, review the list it builds, then send it to a
+shopping list that you tick off in the store.
 
-Static app — plain HTML/CSS/JS, no server or database. `index.html` is the whole app.
+The app is plain HTML, CSS and JavaScript: `index.html`, plus helper scripts in `js/`. It works on
+its own in one browser. To share lists between people and devices, you can connect it to a free
+Firebase project (see [Shared weekly lists](#shared-weekly-lists-optional)).
 
 ## Running it locally
 
@@ -31,11 +33,14 @@ what's being cooked, builds the week's JSON from `/private`, and hands back the 
 
 ## How it works
 
-- **The weekly list** is a JSON file you import with the "Import list" button (data model
-  below). Export writes the current list back out as JSON.
-- **Edits autosave** to the browser's localStorage, so a refresh never loses your work. This
-  is per-browser, not synced anywhere — export if you want a durable copy.
-- **Copy for Keep** formats only the items you've kept (checked) into the plain-text format
+- **The weekly list** is built in the app from your recipes and staples. You can also load one
+  from a JSON file with **Import list** (data model below). **Export list** saves the current
+  list as JSON.
+- **Edits autosave** in the browser, so a refresh never loses your work. When you're signed in,
+  they also sync to your other devices. When you're signed out, they stay in this browser, so
+  export the list if you want a copy elsewhere.
+- **Send to shopping list** adds the items you kept to the list you shop from (next section).
+- **Copy for Keep** is optional. It formats only the items you've kept (checked) into the plain-text format
   Google Keep expects, store by store. There's a whole-list copy button and a per-store copy
   button next to each store heading (Keep has choked on very long single pastes before).
 
@@ -144,7 +149,8 @@ on the other (and for the second person). Corrections made while signed out are 
 next time you sign in. No Firestore rules change is needed; `library/` is already covered.
 
 Tests: `node tests/engine.test.js`, `node tests/aisle-suggest.test.js`,
-`node tests/recipe-tools.test.js` and `node tests/brand.test.js`, or open
+`node tests/recipe-tools.test.js`, `node tests/shopping-list.test.js` and
+`node tests/brand.test.js`, or open
 `tests/index.html` from the local server.
 Data check: `python scripts/check_data.py`.
 
@@ -175,9 +181,9 @@ Each week is:
   your own from the item editor (remembered in localStorage).
 - `flag` is the "check pantry" marker.
 - `include` is whether the item is still on the list — `false` items stay visible, struck
-  through, but are left out of the Keep copy.
+  through, but aren't sent to the shopping list or copied to Keep.
 - `staple` (optional) marks a staple: Review folds it into the staples line instead of listing it
-  under its store. It is still copied to Keep.
+  under its store. It is still sent to the shopping list and copied to Keep.
 
 ## /data — public
 
@@ -203,11 +209,16 @@ Pages**, set **Build and deployment → Source** to **GitHub Actions**. After th
 to `main` redeploys automatically — check the **Actions** tab for status and the deployed
 URL.
 
+The live address, `getprovender.app`, is set in two places: the **Custom domain** box on that same
+Pages screen, and the domain's DNS records, which point to GitHub. If the address ever changes, also
+add the new one to Firebase's authorized domains (see [SETUP-SYNC.md](SETUP-SYNC.md)), or sign-in
+will fail.
+
 ## /docs — documentation site (Jekyll)
 
 A separate Jekyll site, independent of the app, for longer-form documentation. It has a
 home page and the release notes — add Markdown pages with front matter as needed and
-the workflow builds and publishes them on the next push, at `<pages-url>/docs/`.
+the workflow builds and publishes them on the next push, at https://getprovender.app/docs/.
 
 - `docs/_config.yml` — Jekyll config (uses the `minima` theme).
 - `docs/Gemfile` — pins the Jekyll/theme gem versions the workflow installs.
