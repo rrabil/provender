@@ -36,13 +36,13 @@ Download the **LTS** version from https://nodejs.org and install it with the def
 
 ## 4. Say who may use the reader
 
-In the `store-run` folder, copy `functions/.env.example` to a new file named `functions/.env` and
+In this project's folder, copy `functions/.env.example` to a new file named `functions/.env` and
 replace the two example addresses with your Gmail address and your wife's. This file is never
 committed or published.
 
 ## 5. Install and turn on the reader
 
-Open a terminal (on Windows: right-click the `store-run` folder > **Open in Terminal**) and run
+Open a terminal (on Windows: right-click the project folder > **Open in Terminal**) and run
 these one at a time:
 
 ```

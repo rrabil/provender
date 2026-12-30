@@ -1,7 +1,7 @@
 # Provender
 
-(The repository is still called `store-run`; Provender is the app's public name. See
-[Name and icons](#name-and-icons).)
+The live app is at https://getprovender.app/. It was first called Store Run, so some names in
+the code still say that (see [Name and icons](#name-and-icons)).
 
 A weekly grocery list "preflight" checklist. Review a generated list, edit or switch off
 items, then copy the result into Google Keep.
@@ -52,7 +52,7 @@ makes a Keep-ready copy.
 
 ## Install on a phone or computer
 
-The app is a PWA: open the deployed GitHub Pages URL in Chrome or Safari and use **Install
+The app is a PWA: open https://getprovender.app/ in Chrome or Safari and use **Install
 app** / **Add to Home Screen**. It then opens full-screen and keeps working offline.
 
 ## Shared weekly lists (optional)
@@ -255,7 +255,7 @@ After changing any of them, run `node scripts/build-brand.js`. It rewrites
 Claude Code cloud session has it. `node scripts/build-brand.js --check` (and
 `node tests/brand.test.js`) report anything that has drifted out of step with `brand/`.
 
-On purpose, the old name stays in a few places nobody sees: the repository, the
+On purpose, the old name stays in a few places nobody sees: the
 `storerun_*` localStorage keys (renaming them would lose saved lists) and code names such as
 `StoreRunSync`.
 
