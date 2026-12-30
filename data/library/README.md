@@ -72,10 +72,10 @@ Notes on the numbers:
 
 - `quantity` is already the amount to buy. If a source recipe says "4 servings, scale
   to 8", the file holds the doubled amounts and `servings` is `8`.
-- Fractions are stored as decimals (`1/3` cup is `0.333`). The app will turn them back
+- Fractions are stored as decimals (`1/3` cup is `0.333`). The app turns them back
   into fractions when it displays them.
 - When scaling gives a count that isn't a whole item (for example 1.5 limes), the list
-  generator (Phase 2) will round up for whole-item units.
+  generator rounds up for whole-item units.
 
 ## staples.json
 

@@ -62,7 +62,7 @@ http://localhost:8420/?list=private/weeks/<date>.json
 ```
 
 Remind them this auto-loads the list — no Import click needed — and that they review/edit
-there before using Copy for Keep.
+there, then use **Send to shopping list**. (Copy for Keep is still there if they want it.)
 
 ## 5. Update the library if needed
 

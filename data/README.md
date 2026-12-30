@@ -8,7 +8,7 @@ Generic, public-safe reference material — nothing here is specific to one hous
   behavior, line limits). Not personal, just how Keep works.
 - `sample-week.json` — the fake week the app loads before any real list has been imported.
 
-None of these are read by the app at runtime except `sample-week.json`. The `.md` files are
+Of these three, the app itself reads only `sample-week.json`. The `.md` files are
 reference material for whoever (you, or Claude) is assembling a week's JSON — see the root
 [CLAUDE.md](../CLAUDE.md).
 
@@ -17,8 +17,8 @@ reference material for whoever (you, or Claude) is assembling a week's JSON — 
 `library/` holds a **fictional starter library** (recipes, staples, store routing) as JSON,
 plus [library/README.md](library/README.md) explaining the format. A real household keeps
 the same three files in `private/data/`. Check either with `python scripts/check_data.py`.
-Nothing reads these files at runtime yet; the recipe picker and list generator (roadmap
-Phase 2) will.
+The app loads these files to show recipes and build a list, unless you're signed in with
+your own recipes uploaded or open it with `?library=private/data`.
 
 ## Your own recipes/staples/routing
 

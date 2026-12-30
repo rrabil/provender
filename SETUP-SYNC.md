@@ -54,8 +54,9 @@ update the files in `private/data/` and use **Replace recipes** to re-upload.
 
 ## How sharing behaves
 
-- Each week is its own list. **Create this week's list** starts a new one; older weeks stay
+- Each week is its own list. **Meal plan** on the home screen builds one; older weeks stay
   under **Your lists** on the home screen.
+- The **Shopping list** is one standing list you both add to and tick off. It's shared live too.
 - Edits sync within a second or two. If you both change the same list at the same moment,
   the later save wins, so it's best not to edit the same item together.
 - Offline in the store is fine: ticks and edits are saved on the phone and sync when you have
