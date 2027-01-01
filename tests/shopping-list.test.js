@@ -41,6 +41,21 @@
   eq("planMerge doesn't double within one send", S.planMerge([], [it("Kale", "Aldi"), it("kale", "Aldi")]).add.length, 1);
   eq("planMerge treats milk and whole milk as different", S.planMerge([it("Milk", "Aldi")], [it("Whole milk", "Aldi")]).add.length, 1);
 
+  /* the week a list came from */
+  eq("makeItem keeps the week's name", S.makeItem({ name: "Kale", week: " Week of Jan 4, 2027 " }).week, "Week of Jan 4, 2027");
+  var old = it("Milk", "Aldi", "DAIRY & EGGS", { week: "Week 1", addedAt: 1 });
+  var gone = it("Rice", "Aldi", "OTHER", { week: "Week 1", addedAt: 1, got: { by: "R", at: 2 } });
+  var fresh = it("Kale", "Aldi", "PRODUCE", { week: "Week 2", addedAt: 9 });
+  eq("weeksOn names each week once, oldest first, and ignores items added by hand",
+    S.weeksOn([fresh, old, it("Soap", "Aldi", "HOUSEHOLD")]), ["Week 1", "Week 2"]);
+  eq("weeksOn puts the new week last even when it took over an old item",
+    S.weeksOn([it("Milk", "Aldi", "OTHER", { week: "Week 2", addedAt: 1 }), it("Oats", "Aldi", "OTHER", { week: "Week 1", addedAt: 2 }), fresh]), ["Week 1", "Week 2"]);
+  eq("weeksOn drops a week once all of it is ticked", S.weeksOn([fresh, gone]), ["Week 2"]);
+  eq("weeksOn still names the week when everything is ticked", S.weeksOn([gone]), ["Week 1"]);
+  eq("retag moves only unticked items the new week also needs",
+    S.retag([old, gone, fresh], [it("milk", "Aldi"), it("Rice", "Aldi"), it("Kale", "Aldi")], "Week 2").map(function (i) { return i.name + ":" + i.week; }), ["Milk:Week 2"]);
+  eq("retag doesn't change the original", old.week, "Week 1");
+
   /* storesFor / sortStore / group */
   eq("storesFor keeps the library order and adds unknown stores at the end",
     S.storesFor([it("Kale", "Whole Foods")], ROUTING.storeOrder), ["Lidl", "Trader Joe's", "Aldi", "Whole Foods"]);

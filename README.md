@@ -47,9 +47,12 @@ what's being cooked, builds the week's JSON from `/private`, and hands back the 
 ## The shopping list
 
 One standing list you shop from, grouped by store in aisle order. Add anything on any day,
-tick items off as you shop (with Undo), and send the week's Review list into it. When you're
+tick items off as you shop (with Undo), and send the week's Review list into it. The week's
+name comes along and shows under the heading; if two weeks are on the list, each item says
+which one it's from. When you're
 signed in it's shared live with your household and shows who got what; signed out it stays in
-this browser. Tap **I'll go** on a store to split the trip. Press and hold an item to drag it
+this browser. Tap **I'll go** on a store to split the trip. Tap **⋯** next to an item
+to remove it or change which store you'll buy it at. Press and hold an item to drag it
 into the order you shop (remembered for next time) or onto another store. **Edit list** in the
 menu removes items or reorders them with arrows. **+ Add a store** (in the store picker, the
 menu, or at the bottom of the list) adds one of your own. **Copy for Google Keep** in the menu still
