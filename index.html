@@ -634,18 +634,46 @@ input[type="text"]:focus,select:focus{outline:2px solid var(--accent);outline-of
 .recipe-main{
   display:flex;align-items:center;gap:14px;width:100%;text-align:left;
   min-height:64px;padding:12px 14px;
-}
-.recipe-check{
-  flex:0 0 auto;width:28px;height:28px;border-radius:7px;
-  border:1.5px solid var(--muted);display:grid;place-items:center;
-}
-.recipe-check svg{width:14px;height:14px;opacity:0;stroke:var(--ground);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.recipe-card.picked .recipe-check{background:var(--accent);border-color:var(--accent)}
-.recipe-card.picked .recipe-check svg{opacity:1}
-.recipe-text{display:grid;gap:2px;min-width:0}
+}.recipe-text{display:grid;gap:2px;min-width:0}
 .recipe-name{font-size:16.5px;font-weight:600;line-height:1.25}
 .recipe-meta{font-size:13px;color:var(--muted)}
-.batch{display:flex;align-items:center;gap:8px;padding:0 14px 12px 56px;flex-wrap:wrap}
+.recipe-row{display:flex;align-items:stretch}
+.recipe-row .recipe-main{flex:1;width:auto;min-width:0;padding-right:6px}
+.recipe-add{
+  flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);
+}
+.recipe-add svg{width:17px;height:17px;stroke-width:2.4}
+.recipe-card.picked .recipe-add{background:var(--accent);color:var(--ground)}
+.recipe-more{flex:none;display:flex;align-items:center;gap:5px;min-height:44px;padding:0 14px 0 8px;font-size:14.5px;font-weight:700;color:var(--accent)}
+.recipe-more svg{width:16px;height:16px;stroke-width:2.2}
+.recipe-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.recipe-details{display:grid;gap:10px;margin:0 14px;padding:12px 0 14px;border-top:1px solid var(--line)}
+.recipe-details p{margin:0;color:var(--ink-2);font-size:15px;overflow-wrap:anywhere}
+.recipe-details h4{margin:2px 0 -4px;font-size:15px}
+.recipe-details ul{list-style:none;margin:0;padding:0}
+.recipe-details li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid var(--line-soft);font-size:15px}
+.recipe-details li:first-child{border-top:0}
+.recipe-details li span:last-child{flex:none;max-width:45%;text-align:right;color:var(--ink-2)}
+.recipe-details a{color:var(--accent);text-underline-offset:3px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;justify-self:start}
+.recipe-details .btn{justify-self:start;color:var(--accent);font-weight:700;font-size:15px}
+.recipe-details .btn svg{width:17px;height:17px}
+/* search and this week's picks stay in view while the recipes scroll */
+.pick-pin{position:sticky;top:0;z-index:15;margin:8px -18px 0;padding:8px 18px 8px;background:var(--ground);border-bottom:1px solid var(--line)}
+.pick-pin .search{margin-top:0}
+.picked-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.picked-head h3{margin:0;font-size:15.5px;line-height:1.2;font-weight:700}
+.picked-head button{min-height:44px;padding:0 4px;color:var(--accent);font-weight:700;font-size:15px;white-space:nowrap}
+.picked-none{margin:0;min-height:50px;color:var(--ink-2);font-size:15px}
+.picked-strip{display:flex;gap:8px;min-height:50px;margin:0 -18px;padding:2px 18px;overflow-x:auto;scrollbar-width:none;list-style:none}
+.picked-strip::-webkit-scrollbar{display:none}
+.picked-strip.all{flex-wrap:wrap;max-height:min(212px,32vh);overflow-y:auto}
+.picked-strip li{flex:none;max-width:100%;display:flex;align-items:center;border:1.5px solid var(--accent);border-radius:12px;background:var(--accent-soft)}
+.picked-strip .go-to{min-height:44px;min-width:0;padding:4px 0 4px 12px;text-align:left;font-weight:600;font-size:15px;line-height:1.2}
+.picked-strip .drop{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--ink-2)}
+.picked-strip .drop svg{width:17px;height:17px;stroke-width:2.2}
+.picked-strip button:focus-visible{outline-offset:-3px;border-radius:10px}
+.batch{display:flex;align-items:center;gap:8px;padding:0 14px 12px 58px;flex-wrap:wrap}
 .batch-label{font-size:13px;color:var(--ink-2);margin-right:2px}
 .seg{display:inline-flex;gap:6px}
 .seg button{
@@ -721,25 +749,37 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
   .meter{width:100%}
 }
 
-/* ---------- home tiles ---------- */
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:640px;margin-top:6px}
-.tile{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--surface);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
-.tile-main{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:20px 18px 16px;flex:1;min-height:150px;color:var(--ink)}
-.tile-main svg{width:34px;height:34px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tile-main b{font-family:"Fraunces",Georgia,serif;font-size:22px;font-weight:600;line-height:1.15}
-.tile-main span{font-size:14px;color:var(--muted)}
-.tile-sub{min-height:50px;border-top:1px solid var(--line);color:var(--accent);font-weight:700;font-size:15px}
-.tile-sub:hover,.tile-main:hover{background:var(--accent-soft)}
-.tile-hero{background:var(--accent);border-color:var(--accent)}
-.tile-wide{grid-column:1/-1}
-.tile-wide .tile-main{min-height:0}
-.tile-hero .tile-main,.tile-hero .tile-main span,.tile-hero .tile-sub{color:var(--ground)}
-.tile-hero .tile-main svg{stroke:var(--ground)}
-.tile-hero .tile-sub{border-top-color:rgba(255,255,255,.28);font-weight:500}
-.tile-hero .tile-sub:hover,.tile-hero .tile-main:hover{background:rgba(255,255,255,.08)}
-.tile button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:0}
+/* ---------- home actions ---------- */
+.hero h1.ask{font-size:clamp(28px,6vw,40px);margin:22px 0 16px}
+.hero h1.ask.after-now{font-size:24px;margin:22px 0 12px}
+.now{max-width:640px;margin-top:20px;padding:14px 8px 8px;border-radius:18px;background:var(--accent);color:var(--ground)}
+.now h2{margin:0 8px 6px;font-size:15px;font-weight:700}
+.now button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px;border-radius:12px;text-align:left}
+.now button:hover{background:rgba(127,127,127,.22)}
+.now button:focus-visible{outline:3px solid var(--ground);outline-offset:-3px}
+.now button:not([hidden]) + button{border-top:1px solid color-mix(in srgb,var(--ground) 28%,transparent)}
+.now svg{flex:none;width:24px;height:24px}
+.now button[hidden]{display:none}
+.now b{font-size:17px;white-space:nowrap}
+.now span{flex:1;min-width:0;text-align:right;font-size:14.5px;overflow-wrap:anywhere}
+.now .go-on{width:18px;height:18px}
+.line-ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:640px}
+.act{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:172px;padding:16px;text-align:left;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.act:hover{border-color:var(--accent)}
+.act:focus-visible,.choice:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:18px}
+.act-ico{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.act-ico svg{width:31px;height:31px}
+.act b,.choice b{display:block;font-family:"Fraunces",Georgia,serif;font-size:21px;font-weight:600;line-height:1.15}
+.act span span,.choice span span{display:block;margin-top:4px;font-size:14.5px;line-height:1.3;color:var(--ink-2)}
+.ask-sheet{width:100%;max-width:480px;max-height:85vh;overflow:auto;margin:auto auto 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;background:var(--ground);color:var(--ink)}
+.ask-sheet::backdrop{background:rgba(0,0,0,.45)}
+@media (min-width:600px){.ask-sheet{margin:auto;border-bottom:1px solid var(--line);border-radius:18px}}
+.ask-sheet h2{font-family:"Fraunces",Georgia,serif;font-size:24px;font-weight:600;line-height:1.2;margin:0 0 14px}
+.choice{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;margin-bottom:10px;padding:12px 14px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}
+.choice:hover{border-color:var(--accent)}
+.ask-sheet .btn{width:100%;justify-content:center;min-height:48px;font-size:15px}
 .how-sub{color:var(--ink-2);max-width:60ch;margin:0 0 16px}
-@media (max-width:420px){.tiles{grid-template-columns:1fr}.tile-main{min-height:0}}
 
 /* ---------- recipes, add, edit ---------- */
 .search-row{display:flex;gap:8px;align-items:stretch}
@@ -901,29 +941,54 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
   <div id="viewHome" hidden>
     <section class="hero">
       <p class="eyebrow brandline"><img src="icons/logo.svg" alt="" width="28" height="28"><span data-brand="name">Provender</span><span aria-hidden="true">&middot;</span>Weekly grocery list</p>
-      <h1>Pick this week&rsquo;s meals. Get one list, sorted by store.</h1>
-      <div class="tiles">
-        <div class="tile tile-hero tile-wide">
-          <button type="button" class="tile-main" id="shopTile">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/></svg>
-            <b>Shopping list</b><span id="shopTileSub">Add anything, any day</span>
-          </button>
-        </div>
-        <div class="tile">
-          <button type="button" class="tile-main" id="recipesTile">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h7"/></svg>
-            <b>Recipes</b><span id="recipesTileSub">Browse and edit your recipes</span>
-          </button>
-          <button type="button" class="tile-sub" id="addRecipeTile">+ Add recipe</button>
-        </div>
-        <div class="tile">
-          <button type="button" class="tile-main" id="listTile">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>
-            <b id="listTileTitle">Meal plan</b><span id="listTileSub">Pick this week’s meals</span>
-          </button>
-          <button type="button" class="tile-sub" id="newListBtn" hidden>Start a new list</button>
-        </div>
+      <div class="now" id="homeNow" hidden>
+        <h2>Pick up where you left off</h2>
+        <button type="button" id="nowShop"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/></svg><b>Open grocery list</b><span id="nowShopSub"></span><svg class="line-ico go-on" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button type="button" id="nowPlan"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v4M16 3v4M9 12v2.2a1.3 1.3 0 0 0 2.6 0V12M10.3 12v6.3M15 18.3V12c-1.2.6-1.7 2-1.6 3.6H15"/></svg><b>Continue meal plan</b><span id="nowPlanSub"></span><svg class="line-ico go-on" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
+      <h1 class="ask" id="homeAsk">What would you like to do?</h1>
+      <div class="acts">
+        <button type="button" class="act" id="actList">
+          <span class="act-ico"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/></svg></span>
+          <span><b>Create grocery list</b><span>From meals, or type it in</span></span>
+        </button>
+        <button type="button" class="act" id="actPlan">
+          <span class="act-ico"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v4M16 3v4M9 12v2.2a1.3 1.3 0 0 0 2.6 0V12M10.3 12v6.3M15 18.3V12c-1.2.6-1.7 2-1.6 3.6H15"/></svg></span>
+          <span><b>Create meal plan</b><span>Pick this week&rsquo;s meals</span></span>
+        </button>
+        <button type="button" class="act" id="actAdd">
+          <span class="act-ico"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11V3H6a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h5M4 21V5M8 7h7"/><path d="M18 15v7M14.5 18.5h7"/></svg></span>
+          <span><b>Add a recipe</b><span>Photo, link or paste</span></span>
+        </button>
+        <button type="button" class="act" id="actRecipes">
+          <span class="act-ico"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h7"/></svg></span>
+          <span><b>Manage recipes</b><span id="actRecipesSub">Browse, edit or delete</span></span>
+        </button>
+      </div>
+      <dialog class="ask-sheet" id="askList" aria-labelledby="askListTitle">
+        <h2 id="askListTitle">How do you want to make it?</h2>
+        <button type="button" class="choice" id="askListMeals">
+          <span class="act-ico"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v4M16 3v4M9 12v2.2a1.3 1.3 0 0 0 2.6 0V12M10.3 12v6.3M15 18.3V12c-1.2.6-1.7 2-1.6 3.6H15"/></svg></span>
+          <span><b>From meals I pick</b><span id="askListMealsSub"></span></span>
+        </button>
+        <button type="button" class="choice" id="askListType">
+          <span class="act-ico"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16z"/></svg></span>
+          <span><b>Type in items</b><span id="askListTypeSub"></span></span>
+        </button>
+        <button type="button" class="btn btn-quiet" data-close>Cancel</button>
+      </dialog>
+      <dialog class="ask-sheet" id="askPlan" aria-labelledby="askPlanTitle">
+        <h2 id="askPlanTitle">You already have a meal plan</h2>
+        <button type="button" class="choice" id="askPlanGo">
+          <span class="act-ico"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v4M16 3v4M9 12v2.2a1.3 1.3 0 0 0 2.6 0V12M10.3 12v6.3M15 18.3V12c-1.2.6-1.7 2-1.6 3.6H15"/></svg></span>
+          <span><b>Continue it</b><span id="askPlanGoSub"></span></span>
+        </button>
+        <button type="button" class="choice" id="askPlanNew">
+          <span class="act-ico"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
+          <span><b>Start a new one</b><span id="askPlanNewSub"></span></span>
+        </button>
+        <button type="button" class="btn btn-quiet" data-close>Cancel</button>
+      </dialog>
       <p class="hero-note" id="homeSampleNote" hidden>You&rsquo;re looking at a fictional sample recipe set, so feel free to try everything. Nothing here is real data.</p>
     </section>
 
@@ -933,12 +998,12 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
 
     <section class="how" aria-labelledby="howTitle">
       <h2 id="howTitle">How it works</h2>
-      <p class="how-sub"><span data-brand="name">Provender</span> turns your saved recipes and weekly staples into a shopping list ordered by store and aisle, so you walk each store once. It runs in your browser, and nothing leaves it unless you sign in to share lists with your household.</p>
+      <p class="how-sub"><span data-brand="name">Provender</span> turns your saved recipes and weekly staples into a grocery list ordered by store and aisle, so you walk each store once. It runs in your browser, and nothing leaves it unless you sign in to share lists with your household.</p>
       <div class="how-grid">
         <ol class="how-list">
           <li><span class="how-n">1</span><div><b>Pick your meals</b><span class="t">Tap the recipes you&rsquo;re cooking. Halve or double a batch if you need to.</span></div></li>
           <li><span class="how-n">2</span><div><b>Answer a few quick questions</b><span class="t">Is it an &ldquo;on&rdquo; week for the bread? Is that seasonal treat in season?</span></div></li>
-          <li><span class="how-n">3</span><div><b>Review, then shop</b><span class="t">Drop what you already have, fix quantities, then send it to your shopping list and tick things off in the store.</span></div></li>
+          <li><span class="how-n">3</span><div><b>Review, then shop</b><span class="t">Drop what you already have, fix quantities, then send it to your grocery list and tick things off in the store.</span></div></li>
         </ol>
         <div class="preview" aria-hidden="true">
           <div class="pv-label">What you get</div>
@@ -964,7 +1029,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
   <div id="viewShop" hidden>
     <div class="shop-head">
       <div>
-        <h1>Shopping list</h1>
+        <h1>Grocery list</h1>
         <p class="shop-sub" id="shopSub">Shared with everyone signed in</p>
       </div>
       <div class="shop-menu">
@@ -1003,14 +1068,17 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
   <div id="viewPick" hidden>
     <div class="view-head">
       <h2>What&rsquo;s cooking this week?</h2>
-      <p>Tap a recipe to add it. Use the batch buttons to halve or double what you buy.</p>
+      <p>Tap a recipe to add it, or Details to see what&rsquo;s in it.</p>
     </div>
-    <div class="search field">
-      <label for="recipeSearch" class="muted-text">Search recipes</label>
-      <div class="search-row">
-        <input type="text" id="recipeSearch" placeholder="Name, protein&hellip;" autocomplete="off">
-        <button type="button" class="btn" id="pickAdd">+ New recipe</button>
+    <div class="pick-pin" id="pickPin">
+      <div class="search">
+        <label for="recipeSearch" class="sr-only">Search recipes</label>
+        <div class="search-row">
+          <input type="text" id="recipeSearch" placeholder="Search recipes" autocomplete="off">
+          <button type="button" class="btn" id="pickAdd">+ New recipe</button>
+        </div>
       </div>
+      <section id="pickedBox" aria-labelledby="pickedTitle"></section>
     </div>
     <div id="pickBody"></div>
     <p class="not-here" id="pickNotHere" hidden>Not here? <button type="button" class="btn btn-quiet" id="pickAdd2">Add a recipe</button></p>
@@ -1168,7 +1236,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     <button type="button" class="btn" id="reopenList">Reopen this list</button>
   </div>
 
-  <p class="lede">This is the <b>draft</b> for review, not your shopping list. Everything starts on the list — switch off what you don't need, fix any names or quantities, add what's missing. When it looks right, send it to the shopping list at the bottom. Copy for Keep is still there if you want a Keep note too.</p>
+  <p class="lede">This is the <b>draft</b> for review, not your grocery list. Everything starts on the list — switch off what you don't need, fix any names or quantities, add what's missing. When it looks right, send it to the grocery list at the bottom. Copy for Keep is still there if you want a Keep note too.</p>
 
   <div class="toolbar">
     <button class="btn" id="changeMeals">&lsaquo; Change meals</button>
@@ -1198,10 +1266,10 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
   </section>
 
   <section class="keep-panel send-panel" id="sendPanel">
-    <h2>Send to the shopping list</h2>
-    <p>Adds the items you've kept to the shopping list you share, store by store. Anything already on it isn't added twice.</p>
+    <h2>Send to the grocery list</h2>
+    <p>Adds the items you've kept to the grocery list you share, store by store. Anything already on it isn't added twice.</p>
     <div class="keep-grid">
-      <button class="btn btn-primary" id="sendToShop">Send to shopping list</button>
+      <button class="btn btn-primary" id="sendToShop">Send to grocery list</button>
     </div>
   </section>
 
@@ -2291,7 +2359,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     copyText(keepTextFor(STORES), "Full list");
   });
 
-  /* ---------- finishing a list (it moves to past lists, off the home tile) ---------- */
+  /* ---------- finishing a list (it moves to past lists, off the home screen) ---------- */
 
   var HISTORY_KEY = "storerun_history";
   var HISTORY_MAX = 20;
@@ -2544,6 +2612,8 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
   function showView(name){
     if(VIEWS.indexOf(name) === -1) name = "home";
     view = name;
+    if(name !== "pick" && name !== "edit"){ openDetails = {}; pickSpot = null; }
+    if(name !== "home") closeAsks();
     if(picking && name !== "review") setPicking(false);
     VIEWS.forEach(function(v){ document.getElementById(VIEW_IDS[v]).hidden = (v !== name); });
     document.getElementById("topbar").hidden = (name === "home");
@@ -2579,7 +2649,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     document.getElementById("startFresh").hidden = !fresh;
   }
 
-  /* What the big list tile does: continue the list in progress, or start one. */
+  /* The meal plan under way, if any, and the screen it's on. */
   function listInProgress(){
     if(state && state.items && state.items.length && !state.sample && !state.finishedAt) return "review";
     if(livePicks().length) return "pick";
@@ -2588,22 +2658,53 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
 
   function renderHome(){
     var n = allRecipes().length;
-    document.getElementById("recipesTileSub").textContent = library
-      ? n + (n === 1 ? " recipe" : " recipes") + " · browse and edit" : "Browse and edit your recipes";
+    document.getElementById("actRecipesSub").textContent = library
+      ? n + (n === 1 ? " recipe" : " recipes") + " saved" : "Browse, edit or delete";
     var cur = listInProgress();
-    document.getElementById("listTileTitle").textContent = "Meal plan";
-    document.getElementById("listTileSub").textContent = cur === "review"
-      ? (state.week || "This week’s list") + " · " + state.items.length + " items"
-      : cur === "pick" ? livePicks().length + (livePicks().length === 1 ? " meal" : " meals") + " picked so far"
-      : "Pick this week’s meals";
+    document.getElementById("nowPlan").hidden = !cur;
+    document.getElementById("nowPlanSub").textContent = cur ? planSummary(livePicks().length ? "pick" : cur) : "";
     var toGet = shopList().filter(function(i){ return !i.got; }).length;
-    document.getElementById("shopTileSub").textContent = toGet
-      ? toGet + " to get" + (cloud.user ? " · shared" : "")
-      : "Nothing to get yet · add anything, any day";
-    document.getElementById("newListBtn").hidden = !cur;
+    document.getElementById("nowShop").hidden = !toGet;
+    document.getElementById("nowShopSub").textContent = toGet + " to get" + (cloud.user ? " · shared" : "");
+    document.getElementById("homeNow").hidden = !cur && !toGet;
+    var ask = document.getElementById("homeAsk");
+    ask.textContent = cur || toGet ? "Start something" : "What would you like to do?";
+    ask.classList.toggle("after-now", !!(cur || toGet));
     document.getElementById("homeSampleNote").hidden = !(library && library.isSample);
     renderCloudCard();
     renderPastCard();
+  }
+
+  function planSummary(cur){
+    var n = livePicks().length;
+    return cur === "review"
+      ? (state.week || "This week’s list")
+      : n + (n === 1 ? " meal" : " meals");
+  }
+
+  function continueOrStart(){
+    var cur = listInProgress();
+    if(cur) go(cur); else newList();
+  }
+
+  /* Create grocery list: ask whether it starts from meals or is typed in. */
+  function askList(){
+    var cur = listInProgress();
+    document.getElementById("askListMealsSub").textContent = cur
+      ? "Continue: " + planSummary(cur) : "Choose recipes and get their ingredients";
+    document.getElementById("askListTypeSub").textContent = shopList().length
+      ? "Adds to the grocery list you have now" : "Milk, bananas, anything you need";
+    document.getElementById("askList").showModal();
+  }
+
+  /* Create meal plan: if one is under way, ask before starting over. */
+  function askPlan(){
+    var cur = listInProgress();
+    if(!cur){ newList(); return; }
+    document.getElementById("askPlanGoSub").textContent = planSummary(cur);
+    document.getElementById("askPlanNewSub").textContent = cur === "review"
+      ? "The list you have now stays until you build the new one" : "Clears the meals picked so far";
+    document.getElementById("askPlan").showModal();
   }
 
   function newList(){
@@ -2629,7 +2730,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
       host.innerHTML = "";
       host.appendChild(el("p","muted-text","Loading recipes…"));
     }
-    loadLibrary().then(function(){ renderPick(); updateBadge(); }).catch(function(){ libraryError(host); });
+    loadLibrary().then(function(){ renderPick(); updateBadge(); backToSpot(); }).catch(function(){ libraryError(host); });
   }
 
   function metaFor(r){
@@ -2640,50 +2741,240 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     return bits.join(" · ");
   }
 
-  function recipeCard(r){
-    var pick = pickOf(r.id);
-    var card = el("div","recipe-card" + (pick ? " picked" : ""));
+  var openDetails = {};     // recipes whose details are open, by id
+  var showAllPicked = false;
+  var pickSpot = null;      // where the edited recipe sat on screen: { id, top }
 
+  function lineIco(d){
+    var s = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    s.setAttribute("viewBox","0 0 24 24");
+    s.setAttribute("class","line-ico");
+    s.setAttribute("aria-hidden","true");
+    var p = document.createElementNS("http://www.w3.org/2000/svg","path");
+    p.setAttribute("d", d);
+    s.appendChild(p);
+    return s;
+  }
+
+  function cardFor(id){
+    return Array.prototype.filter.call(document.querySelectorAll("#pickBody .recipe-card"), function(c){
+      return c.getAttribute("data-id") === id;
+    })[0] || null;
+  }
+
+  /* Redraw one recipe and the picks above it, without the list moving under the thumb. */
+  function refreshPick(id){
+    var old = cardFor(id);
+    var r = allRecipes().filter(function(x){ return x.id === id; })[0];
+    var top = old && old.getBoundingClientRect().top;
+    var active = document.activeElement;
+    var focusKey = old && old.contains(active) ? active.getAttribute("data-k") : null;
+    if(old && r) old.replaceWith(recipeCard(r));
+    updatePickBar();
+    var now = cardFor(id);
+    if(!now) return;
+    if(focusKey){
+      var f = now.querySelector('[data-k="' + focusKey + '"]');
+      if(f) f.focus({ preventScroll:true });
+    }
+    window.scrollBy(0, now.getBoundingClientRect().top - top);
+  }
+
+  function togglePick(id){
+    if(pickOf(id)) plan.picks = plan.picks.filter(function(p){ return p.id !== id; });
+    else plan.picks.push({ id:id, batch:1 });
+    savePlan();
+    refreshPick(id);
+  }
+
+  function amountText(g, batch){
+    var k = g.scales ? batch : 1;
+    var s = Object.assign({}, g);
+    if(s.quantity != null) s.quantity *= k;
+    if(s.quantityMax != null) s.quantityMax *= k;
+    var top = s.quantityMax != null ? s.quantityMax : s.quantity;
+    return RT.formatAmount(s) + (g.unit ? " " + (top != null ? StoreRunEngine.unitLabel(g.unit, top) : g.unit) : "");
+  }
+
+  function recipeDetails(r, pick){
+    var box = el("div","recipe-details");
+    if(r.description) box.appendChild(el("p", null, r.description));
+    var batch = pick ? pick.batch : 1;
+    var label = BATCHES.filter(function(b){ return b.v === batch; })[0];
+    box.appendChild(el("h4", null, "Ingredients" + (batch !== 1 && label ? " for a " + label.label + " batch" : "")));
+    var ings = r.ingredients || [];
+    if(ings.length){
+      var ul = el("ul");
+      ings.forEach(function(g){
+        var li = el("li");
+        li.appendChild(el("span", null, g.name));
+        li.appendChild(el("span", null, amountText(g, batch)));
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    } else box.appendChild(el("p", null, "No ingredients yet."));
+    if(/^https?:\/\//i.test(r.sourceUrl || "")){
+      var a = el("a", null, "Open the original recipe");
+      a.href = r.sourceUrl; a.target = "_blank"; a.rel = "noopener";
+      box.appendChild(a);
+    }
+    var edit = el("button","btn");
+    edit.type = "button";
+    edit.setAttribute("data-k","edit");
+    edit.setAttribute("aria-label", "Edit " + r.name);
+    edit.appendChild(lineIco("M4 20h4L20 8l-4-4L4 16z"));
+    edit.appendChild(document.createTextNode("Edit recipe"));
+    edit.addEventListener("click", function(){
+      var c = cardFor(r.id);
+      pickSpot = { id:r.id, top:c ? c.getBoundingClientRect().top : 0 };
+      startEdit(r.id, "pick");
+    });
+    box.appendChild(edit);
+    return box;
+  }
+
+  /* Back from editing: put the recipe where it was on screen. */
+  function backToSpot(){
+    var spot = pickSpot;
+    pickSpot = null;
+    var c = spot && view === "pick" && cardFor(spot.id);
+    if(!c) return;
+    window.scrollBy(0, c.getBoundingClientRect().top - spot.top);
+    var b = c.querySelector('[data-k="edit"]');
+    if(b) b.focus({ preventScroll:true });
+  }
+
+  function recipeCard(r){
+    var pick = pickOf(r.id), open = !!openDetails[r.id];
+    var card = el("div","recipe-card" + (pick ? " picked" : ""));
+    card.setAttribute("data-id", r.id);
+
+    var row = el("div","recipe-row");
     var main = el("button","recipe-main");
     main.type = "button";
+    main.setAttribute("data-k","pick");
     main.setAttribute("aria-pressed", pick ? "true" : "false");
-    var box = el("span","recipe-check");
-    box.appendChild(tickSvg());
-    main.appendChild(box);
+    var mark = el("span","recipe-add");
+    mark.appendChild(lineIco(pick ? "m4 12.5 5 5L20 6.5" : "M12 4v16M4 12h16"));
+    main.appendChild(mark);
     var txt = el("span","recipe-text");
     txt.appendChild(el("span","recipe-name", r.name));
     txt.appendChild(el("span","recipe-meta", metaFor(r)));
     main.appendChild(txt);
-    main.addEventListener("click", function(){
-      if(pick) plan.picks = plan.picks.filter(function(p){ return p.id !== r.id; });
-      else plan.picks.push({ id:r.id, batch:1 });
-      savePlan();
-      card.replaceWith(recipeCard(r));
-      updatePickBar();
+    main.addEventListener("click", function(){ togglePick(r.id); });
+    row.appendChild(main);
+
+    var more = el("button","recipe-more","Details");
+    more.type = "button";
+    more.setAttribute("data-k","more");
+    more.setAttribute("aria-expanded", open ? "true" : "false");
+    more.setAttribute("aria-label", "Details for " + r.name);
+    more.appendChild(lineIco("m5 9 7 7 7-7"));
+    more.addEventListener("click", function(){
+      if(openDetails[r.id]) delete openDetails[r.id]; else openDetails[r.id] = true;
+      refreshPick(r.id);
+      if(openDetails[r.id]) showCard(r.id, false);
     });
-    card.appendChild(main);
+    row.appendChild(more);
+    card.appendChild(row);
 
     if(pick){
-      var row = el("div","batch");
-      row.appendChild(el("span","batch-label","Batch"));
+      var brow = el("div","batch");
+      brow.appendChild(el("span","batch-label","Batch"));
       var seg = el("div","seg");
       seg.setAttribute("role","group");
       seg.setAttribute("aria-label","Batch size for " + r.name);
       BATCHES.forEach(function(b){
         var btn = el("button",null,b.label);
         btn.type = "button";
+        btn.setAttribute("data-k","batch" + b.v);
         btn.setAttribute("aria-pressed", pick.batch === b.v ? "true" : "false");
         btn.addEventListener("click", function(){
           pick.batch = b.v;
           savePlan();
-          card.replaceWith(recipeCard(r));
+          refreshPick(r.id);
         });
         seg.appendChild(btn);
       });
-      row.appendChild(seg);
-      card.appendChild(row);
+      brow.appendChild(seg);
+      card.appendChild(brow);
     }
+    if(open) card.appendChild(recipeDetails(r, pick));
     return card;
+  }
+
+  /* Scroll a recipe into the space between the pinned picks and the bottom bar.
+     toTop: always bring it up under the picks. Otherwise move only as far as needed. */
+  function showCard(id, toTop){
+    var c = cardFor(id);
+    if(!c) return;
+    var b = c.getBoundingClientRect();
+    var from = document.getElementById("pickPin").offsetHeight + 8;
+    var over = b.bottom - (document.querySelector("#viewPick .actionbar").getBoundingClientRect().top - 4);
+    if(toTop || b.top < from) window.scrollBy(0, b.top - from);
+    else if(over > 0) window.scrollBy(0, Math.min(over, b.top - from));
+  }
+
+  /* "Selected recipes for this week", newest first, pinned under the search box. */
+  function renderPicked(){
+    var host = document.getElementById("pickedBox");
+    var picks = library ? livePicks().slice().reverse() : [];
+    var oldStrip = host.querySelector(".picked-strip");
+    var left = oldStrip && oldStrip.children.length === picks.length ? oldStrip.scrollLeft : 0;
+    host.innerHTML = "";
+    var head = el("div","picked-head");
+    var h = el("h3", null, "Selected recipes for this week" + (picks.length ? " (" + picks.length + ")" : ""));
+    h.id = "pickedTitle";
+    head.appendChild(h);
+    host.appendChild(head);
+    if(!picks.length){
+      showAllPicked = false;
+      host.appendChild(el("p","picked-none","None yet. Tap + on a recipe to add it."));
+      return;
+    }
+    if(picks.length > 1){
+      var all = el("button", null, showAllPicked ? "Show less" : "Show all");
+      all.type = "button";
+      all.setAttribute("aria-expanded", showAllPicked ? "true" : "false");
+      all.addEventListener("click", function(){
+        showAllPicked = !showAllPicked;
+        renderPicked();
+        host.querySelector(".picked-head button").focus({ preventScroll:true });
+      });
+      head.appendChild(all);
+    }
+    var ul = el("ul","picked-strip" + (showAllPicked ? " all" : ""));
+    var byId = {};
+    allRecipes().forEach(function(r){ byId[r.id] = r; });
+    picks.forEach(function(p){
+      var r = byId[p.id], li = el("li");
+      var b = BATCHES.filter(function(x){ return x.v === p.batch; })[0];
+      var name = el("button","go-to", r.name + (p.batch !== 1 && b ? " " + b.label : ""));
+      name.type = "button";
+      name.setAttribute("aria-label", "Details for " + r.name);
+      name.addEventListener("click", function(){
+        openDetails[r.id] = true;
+        document.getElementById("recipeSearch").value = "";
+        showAllPicked = false;
+        renderPick();
+        showCard(r.id, true);
+        var m = cardFor(r.id).querySelector('[data-k="more"]');
+        m.focus({ preventScroll:true });
+      });
+      li.appendChild(name);
+      var x = el("button","drop");
+      x.type = "button";
+      x.setAttribute("aria-label", "Remove " + r.name);
+      x.appendChild(lineIco("M5 5l14 14M19 5 5 19"));
+      x.addEventListener("click", function(){
+        togglePick(r.id);
+        showToast("Removed " + r.name);
+      });
+      li.appendChild(x);
+      ul.appendChild(li);
+    });
+    host.appendChild(ul);
+    ul.scrollLeft = left;
   }
 
   function renderPick(){
@@ -2720,6 +3011,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     var n = livePicks().length;
     document.getElementById("pickCount").textContent = n === 0 ? "No recipes picked" : n + (n === 1 ? " recipe picked" : " recipes picked");
     document.getElementById("clearPicks").hidden = n === 0;
+    renderPicked();
   }
 
   /* ----- staples questions ----- */
@@ -3056,15 +3348,18 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     go("pick");
   }
 
-  document.getElementById("listTile").addEventListener("click", function(){
-    var cur = listInProgress();
-    if(cur) go(cur); else newList();
+  [["actList", askList], ["actPlan", askPlan], ["nowPlan", continueOrStart],
+   ["nowShop", function(){ go("shop"); }], ["askListMeals", continueOrStart],
+   ["askListType", function(){ go("shop"); }], ["askPlanGo", continueOrStart], ["askPlanNew", newList]
+  ].forEach(function(x){
+    document.getElementById(x[0]).addEventListener("click", function(){ closeAsks(); x[1](); });
   });
-  document.getElementById("newListBtn").addEventListener("click", function(){
-    if(state && state.items.length && !state.sample && !state.finishedAt &&
-       !window.confirm("Start a new list? The list you have now stays until you build the new one.")) return;
-    newList();
+  document.querySelectorAll(".ask-sheet").forEach(function(d){
+    d.addEventListener("click", function(ev){ if(ev.target === d || ev.target.hasAttribute("data-close")) d.close(); });
   });
+  function closeAsks(){
+    document.querySelectorAll(".ask-sheet[open]").forEach(function(d){ d.close(); });
+  }
   document.getElementById("homeBtn").addEventListener("click", function(){
     if(view === "edit") leaveEditor("home"); else go("home");
   });
@@ -3611,10 +3906,11 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
 
     document.getElementById("editDelete").hidden = d.isNew;
     var fromPick = d.from === "pick";
-    document.getElementById("editSaveAdd").hidden = !fromPick;
+    var offerAdd = fromPick && !pickOf(d.id);
+    document.getElementById("editSaveAdd").hidden = !offerAdd;
     var save = document.getElementById("editSave");
-    save.className = fromPick ? "btn" : "btn btn-primary btn-lg";
-    save.textContent = fromPick ? "Save" : "Save recipe";
+    save.className = offerAdd ? "btn" : "btn btn-primary btn-lg";
+    save.textContent = offerAdd ? "Save" : "Save recipe";
     renderDup();
     renderIngs();
   }
@@ -3849,7 +4145,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     });
     if(addToWeek && !pickOf(rec.id)){ plan.picks.push({ id:rec.id, batch:1 }); savePlan(); }
     clearDraft();
-    if(from === "pick") document.getElementById("recipeSearch").value = "";
+    if(from === "pick"){ if(d.isNew) document.getElementById("recipeSearch").value = ""; }
     else document.getElementById("libSearch").value = "";
     go(from === "pick" ? "pick" : "recipes", true);
     showToast(addToWeek ? "Saved and added to this week" : d.isNew ? "Saved " + rec.name : "Updated " + rec.name);
@@ -3864,7 +4160,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     plan.picks = plan.picks.filter(function(p){ return p.id !== d.id; });
     savePlan();
     clearDraft();
-    go("recipes", true);
+    go(d.from === "pick" ? "pick" : "recipes", true);
     showToast("Deleted " + d.name);
   }
 
@@ -3878,8 +4174,8 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     return true;
   }
 
-  document.getElementById("recipesTile").addEventListener("click", function(){ document.getElementById("libSearch").value = ""; go("recipes"); });
-  document.getElementById("addRecipeTile").addEventListener("click", function(){ startAdd("home"); });
+  document.getElementById("actRecipes").addEventListener("click", function(){ document.getElementById("libSearch").value = ""; go("recipes"); });
+  document.getElementById("actAdd").addEventListener("click", function(){ startAdd("home"); });
   document.getElementById("libAdd").addEventListener("click", function(){ startAdd("recipes"); });
   document.getElementById("pickAdd").addEventListener("click", function(){ startAdd("pick"); });
   document.getElementById("pickAdd2").addEventListener("click", function(){ startAdd("pick"); });
@@ -4020,7 +4316,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     shop.unsub = StoreRunSync.watchShopItems(function(map){
       shop.items = map;
       shopRefresh();
-    }, function(){ showToast("Couldn’t load the shared shopping list"); });
+    }, function(){ showToast("Couldn’t load the shared grocery list"); });
   }
 
   /* Stores you added, oldest first, after the library's own. */
@@ -4497,7 +4793,6 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     renderShop();
   });
 
-  document.getElementById("shopTile").addEventListener("click", function(){ go("shop"); });
 
   document.getElementById("shopAddStore").addEventListener("change", function(ev){
     var sel = ev.target;
@@ -4556,7 +4851,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
 
   document.getElementById("shopCopyKeep").addEventListener("click", function(){
     closeShopPop();
-    copyText(SL.keepText(shopList(), shopStores(), library && library.routing, shop.maps.order), "Shopping list");
+    copyText(SL.keepText(shopList(), shopStores(), library && library.routing, shop.maps.order), "Grocery list");
   });
 
   document.getElementById("shopClearGot").addEventListener("click", function(){
@@ -4584,7 +4879,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     var plan2 = SL.planMerge(shopList(), incoming);
     shopWrite(plan2.add);
     go("shop");
-    var msg = "Added " + plan2.add.length + (plan2.add.length === 1 ? " item" : " items") + " to the shopping list.";
+    var msg = "Added " + plan2.add.length + (plan2.add.length === 1 ? " item" : " items") + " to the grocery list.";
     if(plan2.skipped.length) msg += " " + plan2.skipped.length + " already on it.";
     showToast(msg);
   });
