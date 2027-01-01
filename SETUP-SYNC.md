@@ -32,7 +32,24 @@ and computers.
    `projectId`, `appId`). These are not secrets; the rules above are what protect the data.
 3. Commit and push to `main`; GitHub Pages redeploys.
 
-## 5. Upload your recipes (once)
+## 5. Show your own address on Google's sign-in page (optional)
+
+Without this step, Google's sign-in page says "to continue to" followed by your project's
+`firebaseapp.com` address. Do the steps in this order, because sign-in fails if the app uses
+the new address before it is ready.
+
+1. In Firebase, open **Hosting**, click **Get started** if you see it, then
+   **Add custom domain**. Enter `auth.getprovender.app`.
+2. Add the DNS records that Firebase shows you at your domain provider. In Cloudflare, set each
+   one to **DNS only**. Wait until Firebase shows the domain as **Connected** (up to 24 hours).
+3. In the Google Cloud console, open the same project, then **Google Auth Platform > Clients >
+   Web client (auto created by Google Service)**. Under **Authorized redirect URIs**, add
+   `https://auth.getprovender.app/__/auth/handler`. Keep the `firebaseapp.com` entry.
+4. Set `authDomain` in `js/firebase-config.js` to `auth.getprovender.app`, then push to `main`.
+
+To undo it, set `authDomain` back to the `firebaseapp.com` address.
+
+## 6. Upload your recipes (once)
 
 Your real recipes live in `private/data/` on your computer and are never published. To use
 them from any signed-in device:
@@ -45,7 +62,7 @@ They're stored in your Firestore database, readable only by the two emails in th
 then on, signing in on any device shows your recipes in the Meals step. If a recipe changes,
 update the files in `private/data/` and use **Replace recipes** to re-upload.
 
-## 6. Install on phones
+## 7. Install on phones
 
 - **Android (Chrome):** open https://getprovender.app/ > menu > **Install app** / **Add to Home screen**.
 - **iPhone (Safari):** open the URL > Share > **Add to Home Screen**. Sign in with Google once

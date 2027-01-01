@@ -13,6 +13,7 @@
   var db = null, auth = null, user = null;
   var authCbs = [];
   var ready = null;
+  var onRedirectError = null;   // called if a full-page sign-in comes back with an error
 
   function loadScript(src){
     return new Promise(function(res, rej){
@@ -38,7 +39,7 @@
         db = firebase.firestore();
         /* Keeps edits working with no signal in the store; they sync when you're back online. */
         db.enablePersistence({ synchronizeTabs: true }).catch(function(){});
-        auth.getRedirectResult().catch(function(){});
+        auth.getRedirectResult().catch(function(e){ if(onRedirectError) onRedirectError(e); });
         auth.onAuthStateChanged(function(u){
           user = u;
           authCbs.forEach(function(cb){ cb(u); });
@@ -53,9 +54,20 @@
     if(user !== null) cb(user);
   }
 
+  /* In the installed Android app the sign-in popup can lose its link back to the app and stay
+     blank, so sign in on the full page there. That only works when the sign-in address
+     (authDomain) belongs to the same site as the app; otherwise Chrome blocks the handover. */
+  function useFullPage(){
+    var host = location.hostname, authHost = cfg.authDomain || "";
+    return /Android/i.test(navigator.userAgent) &&
+      window.matchMedia("(display-mode: standalone)").matches &&
+      (authHost === host || authHost.slice(-(host.length + 1)) === "." + host);
+  }
+
   function signIn(){
     return init().then(function(){
       var provider = new firebase.auth.GoogleAuthProvider();
+      if(useFullPage()) return auth.signInWithRedirect(provider);
       return auth.signInWithPopup(provider).catch(function(e){
         /* Some phone/PWA browsers block popups; fall back to a full-page redirect. */
         if(e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")){
@@ -316,6 +328,7 @@
     init: init,
     onAuth: onAuth,
     signIn: signIn,
+    onSignInError: function(cb){ onRedirectError = cb; },
     signOut: signOut,
     save: save,
     watch: watch,

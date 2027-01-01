@@ -149,7 +149,7 @@ on the other (and for the second person). Corrections made while signed out are 
 next time you sign in. No Firestore rules change is needed; `library/` is already covered.
 
 Tests: `node tests/engine.test.js`, `node tests/aisle-suggest.test.js`,
-`node tests/recipe-tools.test.js`, `node tests/shopping-list.test.js` and
+`node tests/recipe-tools.test.js`, `node tests/shopping-list.test.js`, `node tests/sync.test.js` and
 `node tests/brand.test.js`, or open
 `tests/index.html` from the local server.
 Data check: `python scripts/check_data.py`.
