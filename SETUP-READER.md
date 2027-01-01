@@ -1,4 +1,7 @@
-# Turning on the AI recipe reader (optional, about 20 minutes)
+# Turning on the paid AI recipe reader (optional, about 20 minutes)
+
+For photos only, try the free AI reader first: see `SETUP-PHOTO-AI.md`. This paid one also reads links, and Google does
+not use your photos to improve its products.
 
 Out of the box, **Take a photo** (and choosing saved photos) uses a free reader that runs on your phone. It handles
 printed pages and screenshots well, but not handwriting, and links are only saved, not read.

@@ -1233,6 +1233,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
 <script src="js/shopping-list.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/sync.js"></script>
+<script src="js/photo-ai.js"></script>
 <script>
 (function(){
   "use strict";
@@ -3278,6 +3279,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     document.getElementById("addText").rows = 3;
     document.getElementById("addDesc").rows = 2;
     readerState("");
+    setUpReader();
     loadLibrary().then(function(){ go("add"); }).catch(function(){ showToast("Couldn’t load your recipes"); });
   }
 
@@ -3301,8 +3303,9 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
   }
 
   /* ----- reading a photo or link -----
-     Two readers. The free one (default) reads the photo's text on this phone or computer and
-     fills in the title, description and ingredients to check. The AI one (functions/, see
+     Three readers. The free AI one (js/photo-ai.js) reads photos for signed-in people once it is
+     set up, and falls back to the next one. The on-phone one (default) reads the photo's text on this phone or computer and
+     fills in the title, description and ingredients to check. The paid AI one (functions/, see
      SETUP-READER.md) also reads handwriting and links; it is used once
      window.STORERUN_AI_READER is true in js/firebase-config.js. */
 
@@ -3352,6 +3355,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
         c.width = Math.round(w * k); c.height = Math.round(h * k);
         var g = c.getContext("2d");
         g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);   // see-through screenshots stay readable
+        g.imageSmoothingQuality = "high";   // small print stays sharp when a big photo is shrunk
         g.drawImage(img, 0, 0, c.width, c.height);
         URL.revokeObjectURL(url);
         resolve(c);
@@ -3413,7 +3417,10 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
   function readPhotos(files){
     files = Array.prototype.slice.call(files || [], 0, 4);
     if(!files.length || reading || !readerReady()) return;
-    if(!AI_READER){ readPhotosHere(files); return; }
+    if(!AI_READER){
+      if(StoreRunPhotoAI.enabled && cloud.user) readPhotosFreeAi(files); else readPhotosHere(files);
+      return;
+    }
     reading = true;
     readerState("Reading " + (files.length === 1 ? "your photo" : files.length + " photos") + "…", "busy");
     inTurn(files, photoForAi).then(function(photos){
@@ -3504,7 +3511,41 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     return out;
   }
 
-  function readPhotosHere(files){
+  /* Put what was read into the boxes. What the cook already typed stays. */
+  function fillBoxes(name, about, text, msg){
+    var title = document.getElementById("addTitle"), desc = document.getElementById("addDesc"), box = document.getElementById("addText");
+    if(name && !typedTitle()) title.value = name;
+    if(about && !desc.value.trim()){ desc.value = about; desc.rows = about.length > 80 ? 4 : 3; }
+    box.value = (box.value.trim() ? box.value.trim() + "\n" : "") + text;
+    box.rows = Math.min(16, Math.max(5, box.value.split("\n").length + 1));
+    if(/(^|\n)\?\s/.test(text)) msg += " A “?” marks an amount I couldn’t make out.";
+    readerState(msg, "ok");
+    document.getElementById("readerStatus").scrollIntoView({ block:"start", behavior:"smooth" });
+  }
+
+  var READ_OK = "Here’s what I read. Check it against the photo, fix anything that looks off, then tap Next.";
+
+  function readPhotosFreeAi(files){
+    reading = true;
+    var run = ++readRun;
+    readerState("Google’s AI is reading your photo" + (files.length > 1 ? "s" : "") + "…", "busy");
+    inTurn(files, photoForAi).then(function(photos){
+      photos = photos.filter(Boolean);
+      if(!photos.length) throw new Error("no photo");
+      return StoreRunPhotoAI.read(photos);
+    }).then(function(r){
+      if(run !== readRun) return;
+      reading = false;
+      if(!r){ readerState("Couldn’t find a recipe in that photo. Try a closer, straight-on photo in good light.", "err"); return; }
+      fillBoxes(r.name, r.description, r.ingredients.join("\n"), READ_OK);
+    }, function(e){
+      if(run !== readRun) return;
+      if(window.console) console.warn("AI photo reader unavailable", e);
+      readPhotosHere(files, "Google’s AI wasn’t available, so I used the reader on your phone. ");
+    });
+  }
+
+  function readPhotosHere(files, note){
     reading = true;
     var run = ++readRun, at = 0, n = files.length;
     var live = function(){ return run === readRun; };
@@ -3543,23 +3584,16 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     }).then(function(got){
       if(!live()) return;
       var first = function(key){ return got.map(function(g){ return g.page[key]; }).filter(Boolean)[0] || ""; };
-      var title = document.getElementById("addTitle"), desc = document.getElementById("addDesc"), box = document.getElementById("addText");
       var name = first("name"), about = first("description");
       var text = got.map(function(g){ return g.page.text; }).filter(Boolean).join("\n");
-      var msg = "Here’s what I read. Check it against the photo, fix anything that looks off, then tap Next.";
-      if(got.some(function(g){ return g.page.unclear; })) msg += " A “?” marks an amount I couldn’t make out.";
+      var msg = READ_OK;
       if(!text){
         text = got.map(function(g){ return g.raw; }).join("\n").split(/\r?\n/).map(function(l){ return l.trim(); }).filter(function(l){ return /[a-z]/i.test(l); }).join("\n");
         msg = "I couldn’t tell which lines are ingredients, so the Ingredients box has everything I read. Delete what isn’t one, then tap Next.";
       }
       if(!text) throw new Error("Couldn’t find any words in that photo. Try a closer, straight-on photo in good light.");
-      if(name && !typedTitle()) title.value = name;
-      if(about && !desc.value.trim()){ desc.value = about; desc.rows = about.length > 80 ? 4 : 3; }
-      box.value = (box.value.trim() ? box.value.trim() + "\n" : "") + text;
-      box.rows = Math.min(16, Math.max(5, box.value.split("\n").length + 1));
       reading = false;
-      readerState(msg, "ok");
-      document.getElementById("readerStatus").scrollIntoView({ block:"start", behavior:"smooth" });
+      fillBoxes(name, about, text, (note || "") + msg);
     }).catch(function(e){
       if(!live() || e === null) return;
       reading = false;
@@ -3570,7 +3604,12 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
   }
 
   function setUpReader(){
-    if(!AI_READER) return;
+    if(!AI_READER){
+      if(StoreRunPhotoAI.enabled) document.getElementById("photoHint").textContent = cloud.user
+        ? "Google’s AI reads the page and fills in the boxes. Photos are sent to Google."
+        : "Fills in the boxes. Sign in on the home screen for a better reader.";
+      return;
+    }
     document.getElementById("readLinkBtn").hidden = false;
     document.getElementById("photoHint").textContent = "Of a cookbook page, recipe card or handwritten list. Fills in the title, description and ingredients. Recipe on two pages? Take one, then the next.";
   }

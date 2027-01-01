@@ -119,8 +119,12 @@ usually a small printed fraction, shows as **?**. It works best on printed pages
 the reader (about 7 MB, from the jsDelivr CDN, pinned to one version), after which the browser
 keeps it. A link is saved with the recipe.
 
-An optional AI reader also reads handwriting and fills in recipes straight from links (recipe
-sites and Pinterest pins). It costs a little per use and needs a one-time setup: see
+An optional free AI reader (`js/photo-ai.js`) reads small fractions and handwriting better. It needs a one-time setup,
+and sends the photos to Google: see [SETUP-PHOTO-AI.md](SETUP-PHOTO-AI.md). When it can't be used, the app falls back to
+the on-phone reader.
+
+A paid AI reader also reads handwriting and fills in recipes straight from links (recipe
+sites and Pinterest pins). It needs a one-time setup: see
 [SETUP-READER.md](SETUP-READER.md). It lives in `functions/` and is deployed to Firebase, not
 to GitHub Pages, and is switched on with `STORERUN_AI_READER` in `js/firebase-config.js`.
 
