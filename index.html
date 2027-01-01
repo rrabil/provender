@@ -2188,6 +2188,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
   function cloudInit(){
     renderCloudCard();
     if(!StoreRunSync.enabled) return;
+    StoreRunSync.onSignInError(function(){ showToast("Sign-in failed"); });
     StoreRunSync.init().then(function(){
       StoreRunSync.onAuth(function(u){
         cloud.user = u;
