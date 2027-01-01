@@ -105,21 +105,26 @@ Open **Recipes** from the home screen to see every recipe, grouped by main prote
 **Other** for recipes that have none) and A to Z within each group. Tap one to edit it.
 
 **+ Add recipe** is on the home screen, on the Recipes page, and in the meal picker (as
-**+ New recipe**, and as **Add "…" as a new recipe** when a search finds nothing). Paste a
-link and/or the ingredient list; the app splits each line into amount, unit and item, picks
+**+ New recipe**, and as **Add "…" as a new recipe** when a search finds nothing). Type or
+paste a title, link, short description and ingredient list, or let a photo fill them in; the app splits each line into amount, unit and item, picks
 an aisle with the same auto-suggest as the list, picks the store your library usually uses
 for that aisle, and flags pantry aisles (spices, oils and sauces, baking) as "check pantry".
 You check it all on the next screen, then save. From the meal picker, **Save and add to
 this week** also ticks the new recipe.
 
 **Take a photo** opens the camera; the link under it picks up to 4 saved photos or screenshots. Either way the app reads the
-photo's text right on the phone, for free, and puts the ingredient lines in the paste box to
-check before **Next**. It works best on printed pages and screenshots; the first use downloads
+photo's text right on the phone, for free, and fills in the title, a short description (the opening of the
+page's introduction, when it has one) and the ingredients to check before **Next**. An amount it can't make out,
+usually a small printed fraction, shows as **?**. It works best on printed pages and screenshots; the first use downloads
 the reader (about 7 MB, from the jsDelivr CDN, pinned to one version), after which the browser
 keeps it. A link is saved with the recipe.
 
-An optional AI reader also reads handwriting and fills in recipes straight from links (recipe
-sites and Pinterest pins). It costs a little per use and needs a one-time setup: see
+An optional free AI reader (`js/photo-ai.js`) reads small fractions and handwriting better. It needs a one-time setup,
+and sends the photos to Google: see [SETUP-PHOTO-AI.md](SETUP-PHOTO-AI.md). When it can't be used, the app falls back to
+the on-phone reader.
+
+A paid AI reader also reads handwriting and fills in recipes straight from links (recipe
+sites and Pinterest pins). It needs a one-time setup: see
 [SETUP-READER.md](SETUP-READER.md). It lives in `functions/` and is deployed to Firebase, not
 to GitHub Pages, and is switched on with `STORERUN_AI_READER` in `js/firebase-config.js`.
 

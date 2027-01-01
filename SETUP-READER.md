@@ -1,4 +1,7 @@
-# Turning on the AI recipe reader (optional, about 20 minutes)
+# Turning on the paid AI recipe reader (optional, about 20 minutes)
+
+For photos only, try the free AI reader first: see `SETUP-PHOTO-AI.md`. This paid one also reads links, and Google does
+not use your photos to improve its products.
 
 Out of the box, **Take a photo** (and choosing saved photos) uses a free reader that runs on your phone. It handles
 printed pages and screenshots well, but not handwriting, and links are only saved, not read.
@@ -6,7 +9,7 @@ printed pages and screenshots well, but not handwriting, and links are only save
 The AI reader does more: it reads handwriting and messy photos, and fills in a recipe straight from
 a recipe website or Pinterest pin. Your photo or link goes to a small helper program in your
 Firebase project, which asks Google's Gemini AI to read it and sends back the name, description and
-ingredients for you to check. It costs well under one cent per recipe.
+ingredients for you to check. It costs roughly one to two cents per recipe.
 
 Do this after shared lists are working (see `SETUP-SYNC.md`), because only signed-in, approved
 people can use the reader.
@@ -74,7 +77,7 @@ few seconds you should land on the edit screen with the ingredients filled in.
 ## What it costs
 
 Reading one recipe uses a few thousand tokens (the units AI services charge by), which works out to
-well under one cent per photo or link. The helper itself fits inside Firebase's free monthly
+roughly one to two cents per photo at January 2027 prices, and less for most links. The helper itself fits inside Firebase's free monthly
 allowance. The budget alert from step 1 is your safety net.
 
 ## Changing things later
