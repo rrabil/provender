@@ -1,6 +1,7 @@
 /* Store Run shared shopping list: the standing list you and your household shop from.
  *
- * An item: { id, name, qty, note, store, section, addedBy, addedAt, got }
+ * An item: { id, name, qty, note, store, section, week, addedBy, addedAt, got }
+ *   week is the title of the weekly list it was sent from, or "" when added by hand.
  *   got is null, or { by: "<first name>", at: <ms> } once someone ticks it.
  *
  * Pure logic, no page access, no network: it runs in the browser and in Node, which is
@@ -29,6 +30,7 @@
       note: String(fields.note || "").trim(),
       store: String(fields.store || ""),
       section: String(fields.section || "OTHER"),
+      week: String(fields.week || "").trim(),
       addedBy: who || "",
       addedAt: now || Date.now(),
       got: null
@@ -50,6 +52,33 @@
       add.push(i);
     });
     return { add: add, skipped: skipped };
+  }
+
+  /* Copies of the unticked items on `list` that `incoming` asks for again, renamed to
+     `week`: something left over from last week that this week also needs belongs to this
+     week now. Items already under that name are left out. */
+  function retag(list, incoming, week) {
+    var want = {};
+    (incoming || []).forEach(function (i) { want[i.store + "|" + sameKey(i.name)] = true; });
+    return (list || []).filter(function (i) {
+      return !i.got && (i.week || "") !== week && want[i.store + "|" + sameKey(i.name)];
+    }).map(function (i) {
+      var copy = JSON.parse(JSON.stringify(i));
+      copy.week = week;
+      return copy;
+    });
+  }
+
+  /* The weekly lists still being shopped for, oldest first (by the newest
+     item from each, since retag can give an old item a new week). Once everything
+     is ticked, the ones the ticked items came from. */
+  function weeksOn(list) {
+    var need = (list || []).filter(function (i) { return !i.got; });
+    var latest = {};
+    (need.length ? need : (list || [])).forEach(function (i) {
+      if (i.week && !(latest[i.week] >= i.addedAt)) latest[i.week] = i.addedAt;
+    });
+    return Object.keys(latest).sort(function (a, b) { return latest[a] - latest[b]; });
   }
 
   /* Store order: the library's own order first, then any other store an item names. */
@@ -128,6 +157,8 @@
     sameKey: sameKey,
     makeItem: makeItem,
     planMerge: planMerge,
+    retag: retag,
+    weeksOn: weeksOn,
     storesFor: storesFor,
     sortStore: sortStore,
     rankKey: rankKey,

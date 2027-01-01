@@ -806,6 +806,7 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .shop-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
 .shop-head h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(28px,5.2vw,40px);line-height:1.05;margin:0 0 4px}
+.shop-week{margin:0 0 2px;font-size:16px;font-weight:700;color:var(--accent)}
 .shop-sub{margin:0;color:var(--muted);font-size:14px}
 .shop-menu{position:relative}
 .shop-more{min-width:44px;min-height:44px;justify-content:center}
@@ -858,11 +859,30 @@ input[type="text"],select{min-height:46px;font-size:16px;padding:9px 11px}
 .shop-mv,.shop-del{flex:none;min-width:42px;min-height:44px;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:17px;color:var(--ink-2)}
 .shop-mv:disabled{opacity:.3}
 .shop-del{color:var(--danger);font-size:22px}
-.shop-item{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:background-color 450ms ease,transform 450ms ease}
-.shop-item.holding{background:var(--surface-2);transform:scale(.98)}
+.shop-row{display:flex;align-items:center;border-radius:10px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:background-color 450ms ease,transform 450ms ease}
+.shop-row .shop-item{flex:1;width:auto;min-width:0}
+.shop-name{min-width:0;overflow-wrap:anywhere}
+.shop-row.holding{background:var(--surface-2);transform:scale(.98)}
+.shop-opt{flex:none;width:44px;min-height:48px;display:grid;place-items:center;border-radius:10px;color:var(--muted)}
+.shop-opt:hover{background:var(--surface-2);color:var(--ink)}
+.shop-opt svg{width:20px;height:20px;fill:currentColor}
+.shop-sheet{width:100%;max-width:520px;max-height:85vh;overflow:auto;margin:auto auto 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));border:1px solid var(--line);border-bottom:none;border-radius:18px 18px 0 0;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.shop-sheet::backdrop{background:rgba(0,0,0,.45)}
+@media (min-width:600px){.shop-sheet{margin:auto;border-bottom:1px solid var(--line);border-radius:18px}}
+.shop-sheet-head{display:flex;align-items:flex-start;gap:12px}
+.shop-sheet h2{font-family:"Fraunces",Georgia,serif;font-size:22px;font-weight:600;line-height:1.2;margin:0;overflow-wrap:anywhere}
+.shop-sheet-head > div{flex:1;min-width:0}
+.shop-sheet-head p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.shop-sheet h3{font-size:14px;font-weight:700;color:var(--ink-2);margin:16px 0 8px}
+.shop-stores{display:flex;flex-wrap:wrap;gap:8px}
+.shop-stores .btn{min-height:46px;font-size:15px}
+.shop-stores .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--ground)}
+.shop-sheet .shop-add[hidden]{display:none}
+.shop-sheet-remove{width:100%;justify-content:center;min-height:48px;margin-top:20px;border-color:var(--danger);font-size:15px;font-weight:700}
 .shop-dragrow.dragging{background:var(--surface-2);outline:2px dashed var(--line);outline-offset:-2px;border-radius:10px;transform:none;transition:none}
 .shop-dragrow.dragging > *{opacity:.3;filter:grayscale(1)}
 .shop-ghost{position:fixed;z-index:60;margin:0;pointer-events:none;background:var(--surface);border:1px solid var(--accent);border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.22),0 3px 8px rgba(0,0,0,.12);display:flex;align-items:center;gap:12px;padding:8px 10px;color:var(--ink);will-change:transform;animation:shop-lift 140ms ease-out}
+.shop-ghost.shop-row{gap:0;padding:0}
 .shop-ghost.landing{box-shadow:0 2px 6px rgba(0,0,0,.1)}
 @keyframes shop-lift{from{box-shadow:0 1px 2px rgba(0,0,0,.1)}}
 body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
@@ -965,6 +985,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     <div class="shop-head">
       <div>
         <h1>Shopping list</h1>
+        <p class="shop-week" id="shopWeek" hidden></p>
         <p class="shop-sub" id="shopSub">Shared with everyone signed in</p>
       </div>
       <div class="shop-menu">
@@ -990,13 +1011,30 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
       <select id="shopAddStore"></select>
       <button type="submit" class="btn btn-primary">Add</button>
     </form>
-    <p class="shop-hint" id="shopHint">Tip: press and hold an item to drag it into the order you shop.</p>
+    <p class="shop-hint" id="shopHint">Tip: tap ⋯ to remove an item or change its store. Press and hold an item to drag it into the order you shop.</p>
     <div id="shopStoreSlot"></div>
     <div id="shopBody"></div>
     <div class="shop-undo" id="shopUndo" role="status" aria-live="polite" hidden>
       <span id="shopUndoText"></span>
       <button type="button" class="btn" id="shopUndoBtn">Undo</button>
     </div>
+    <dialog class="shop-sheet" id="shopSheet" aria-labelledby="shopSheetName">
+      <div class="shop-sheet-head">
+        <div>
+          <h2 id="shopSheetName"></h2>
+          <p id="shopSheetSub"></p>
+        </div>
+        <button type="button" class="btn" id="shopSheetClose">Close</button>
+      </div>
+      <h3 id="shopSheetStoresLabel">Buy it at</h3>
+      <div class="shop-stores" id="shopSheetStores" role="group" aria-labelledby="shopSheetStoresLabel"></div>
+      <form class="shop-add" id="shopSheetNew" autocomplete="off" hidden>
+        <label class="sr-only" for="shopSheetNewName">New store name</label>
+        <input id="shopSheetNewName" type="text" placeholder="New store, like Whole Foods" enterkeyhint="done">
+        <button type="submit" class="btn btn-primary">Add store and move item</button>
+      </form>
+      <button type="button" class="btn btn-danger shop-sheet-remove" id="shopSheetRemove">Remove from list</button>
+    </dialog>
   </div>
 
   <!-- ===== Pick meals ===== -->
@@ -2557,7 +2595,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     if(name === "add" && !document.getElementById("addText").value && window.matchMedia && matchMedia("(pointer:fine)").matches) document.getElementById("addLink").focus();   // not on phones: the keyboard would cover the photo button
     if(name === "edit") enterEdit();
     if(name === "shop") enterShop();
-    if(name !== "shop") hideShopUndo();
+    if(name !== "shop"){ hideShopUndo(); closeShopSheet(); }
     window.scrollTo(0, 0);
   }
 
@@ -2597,9 +2635,10 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
       : cur === "pick" ? livePicks().length + (livePicks().length === 1 ? " meal" : " meals") + " picked so far"
       : "Pick this week’s meals";
     var toGet = shopList().filter(function(i){ return !i.got; }).length;
-    document.getElementById("shopTileSub").textContent = toGet
+    var shopWeeks = SL.weeksOn(shopList()).join(" + ");
+    document.getElementById("shopTileSub").textContent = (shopWeeks && toGet ? shopWeeks + " · " : "") + (toGet
       ? toGet + " to get" + (cloud.user ? " · shared" : "")
-      : "Nothing to get yet · add anything, any day";
+      : "Nothing to get yet · add anything, any day");
     document.getElementById("newListBtn").hidden = !cur;
     document.getElementById("homeSampleNote").hidden = !(library && library.isSample);
     renderCloudCard();
@@ -4085,9 +4124,27 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     loadLibrary().then(renderShop).catch(function(){});
   }
 
+  /* One item: the big button ticks it, the small one beside it opens its options. */
+  function shopItemRow(it){
+    var row = el("div", "shop-row" + (it.got ? "" : " shop-dragrow"));
+    row.setAttribute("data-id", it.id);
+    row.appendChild(shopItemButton(it));
+    var opt = shopIconBtn("shop-opt", "Options for " + it.name, DOTS, function(){
+      if(Date.now() - (shop.dragEndedAt || 0) < 80) return;
+      openShopSheet(it.id);
+    });
+    opt.setAttribute("aria-haspopup", "dialog");
+    row.appendChild(opt);
+    return row;
+  }
+
+  /* The small line under an item. It names the week only when the list mixes weeks. */
+  function shopItemSub(it){
+    return [it.qty, it.note, SL.weeksOn(shopList()).length > 1 && it.week].filter(Boolean).join(" · ");
+  }
+
   function shopItemButton(it){
-    var b = el("button", "shop-item" + (it.got ? "" : " shop-dragrow"));
-    b.setAttribute("data-id", it.id);
+    var b = el("button", "shop-item");
     b.type = "button";
     b.setAttribute("role", "checkbox");
     b.setAttribute("aria-checked", it.got ? "true" : "false");
@@ -4095,7 +4152,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     box.appendChild(tickSvg());
     b.appendChild(box);
     var nm = el("span", "shop-name", it.name);
-    var sub = [it.qty, it.note].filter(Boolean).join(" · ");
+    var sub = shopItemSub(it);
     if(sub) nm.appendChild(el("small", null, sub));
     b.appendChild(nm);
     if(it.got && it.got.by){
@@ -4121,6 +4178,8 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
 
   var GRIP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
 
+  var DOTS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+
   function shopIconBtn(cls, label, html, fn){
     var b = el("button", cls);
     b.type = "button";
@@ -4144,13 +4203,109 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     var dn = shopIconBtn("shop-mv", "Move " + it.name + " down", "&darr;", function(){ shopStep(it, store, 1); });
     up.disabled = k === 0; dn.disabled = k === n - 1;
     row.appendChild(up); row.appendChild(dn);
-    row.appendChild(shopIconBtn("shop-del", "Remove " + it.name, "&times;", function(){
-      var copy = JSON.parse(JSON.stringify(it));
-      shopRemove([it.id]);
-      shopUndo("Removed " + it.name + ".", function(){ shopWrite([copy]); });
-    }));
+    row.appendChild(shopIconBtn("shop-del", "Remove " + it.name, "&times;", function(){ shopRemoveItem(it); }));
     return row;
   }
+
+  function shopRemoveItem(it){
+    var copy = JSON.parse(JSON.stringify(it));
+    shopRemove([it.id]);
+    shopUndo("Removed " + it.name + ".", function(){ shopWrite([copy]); });
+  }
+
+  /* Change only the store, on the item as it is now, so a tick made meanwhile on the
+     other phone is kept. */
+  function shopSetStore(id, store){
+    var it = shop.items[id];
+    if(!it || it.store === store) return;
+    var next = JSON.parse(JSON.stringify(it));
+    next.store = store;
+    shopWrite([next]);
+  }
+
+  /* ---- one item's options: change its store, or remove it ---- */
+  var shopSheet = document.getElementById("shopSheet");
+
+  function openShopSheet(id){
+    if(!shop.items[id]) return;
+    shop.sheetId = id;
+    hideShopUndo();
+    document.getElementById("shopSheetNew").hidden = true;
+    document.getElementById("shopSheetNewName").value = "";
+    renderShopSheet();
+    shopSheet.showModal();
+  }
+  function closeShopSheet(){ if(shopSheet.open) shopSheet.close(); }
+
+  /* Also runs when the shared list changes, so an item removed on the other phone closes
+     its options here. */
+  function renderShopSheet(){
+    var it = shop.items[shop.sheetId];
+    if(!it){ closeShopSheet(); return; }
+    document.getElementById("shopSheetName").textContent = it.name;
+    document.getElementById("shopSheetSub").textContent = [it.qty, it.note, it.week].filter(Boolean).join(" · ");
+    var host = document.getElementById("shopSheetStores");
+    var had = host.contains(document.activeElement) ? document.activeElement.textContent : null;
+    host.innerHTML = "";
+    function choice(label, fn){
+      var b = el("button", "btn", label);
+      b.type = "button";
+      b.addEventListener("click", fn);
+      host.appendChild(b);
+      if(label === had) b.focus();
+      return b;
+    }
+    shopStores().forEach(function(st){
+      choice(st, function(){ shopSheetMove(st); }).setAttribute("aria-pressed", st === it.store ? "true" : "false");
+    });
+    choice("+ Add a store…", function(){
+      document.getElementById("shopSheetNew").hidden = false;
+      document.getElementById("shopSheetNewName").focus();
+    });
+  }
+
+  function shopSheetMove(store){
+    var it = shop.items[shop.sheetId];
+    var id = shop.sheetId;
+    if(it && it.store !== store){
+      var was = it.store;
+      shopSetStore(id, store);
+      shopUndo("Moved " + it.name + " to " + store + ".", function(){ shopSetStore(id, was); });
+    }
+    closeShopSheet();
+  }
+
+  document.getElementById("shopSheetNew").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nm = document.getElementById("shopSheetNewName").value.trim().replace(/\s+/g, " ");
+    if(!nm) return;
+    var exists = shopStores().filter(function(x){ return x.toLowerCase() === nm.toLowerCase(); })[0];
+    if(!exists){
+      var e = {};
+      e[nm] = { by: shopWho(), at: Date.now() };
+      shopMapSet("stores", e);
+    }
+    shopSheetMove(exists || nm);
+  });
+  document.getElementById("shopSheetRemove").addEventListener("click", function(){
+    var it = shop.items[shop.sheetId];
+    if(it) shopRemoveItem(it);
+    closeShopSheet();
+  });
+  document.getElementById("shopSheetClose").addEventListener("click", closeShopSheet);
+  shopSheet.addEventListener("click", function(ev){ if(ev.target === shopSheet && !shopSheetInside(ev)) closeShopSheet(); });
+  function shopSheetInside(ev){
+    var r = shopSheet.getBoundingClientRect();
+    return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+  }
+  /* The list was redrawn meanwhile, so send focus back to the same item's new button. */
+  shopSheet.addEventListener("close", function(){
+    var id = shop.sheetId;
+    shop.sheetId = null;
+    shopBody.querySelectorAll(".shop-row").forEach(function(n){
+      if(n.getAttribute("data-id") === id) n.querySelector(".shop-opt").focus({ preventScroll:true });
+    });
+  });
 
   /* Put item before/after target (or at the end of store), save its store if it changed,
      and remember every spot in that store for next time. */
@@ -4209,6 +4364,7 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
   }
 
   function renderShop(){
+    if(shopSheet.open) renderShopSheet();
     var host = document.getElementById("shopBody");
     host.innerHTML = "";
     var list = shopList();
@@ -4216,6 +4372,9 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     var toGet = list.filter(function(i){ return !i.got; }).length;
     document.getElementById("shopSub").textContent = (toGet ? toGet + " to get" : "Nothing to get") +
       (cloud.user ? " · shared with everyone signed in" : " · on this device only (sign in to share)");
+    var weeks = SL.weeksOn(list);
+    document.getElementById("shopWeek").textContent = weeks.join(" + ");
+    document.getElementById("shopWeek").hidden = !weeks.length;
     document.getElementById("shopEditBar").hidden = !ed;
     document.getElementById("shopAdd").hidden = ed;
     document.getElementById("shopHint").hidden = ed || !list.some(function(i){ return !i.got; });
@@ -4261,11 +4420,11 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
           box.appendChild(eb);
         } else if(has && !fold){
           var items = el("div", "shop-items");
-          g.need.forEach(function(it){ items.appendChild(shopItemButton(it)); });
+          g.need.forEach(function(it){ items.appendChild(shopItemRow(it)); });
           if(!g.need.length) items.appendChild(el("div", "shop-none", "All done here."));
           if(g.got.length){
             items.appendChild(el("div", "shop-pile", "Got it (" + g.got.length + ")"));
-            g.got.forEach(function(it){ items.appendChild(shopItemButton(it)); });
+            g.got.forEach(function(it){ items.appendChild(shopItemRow(it)); });
           }
           box.appendChild(items);
         }
@@ -4422,7 +4581,8 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
       shopPickUp(g.closest(".shop-dragrow"), ev.pointerId, ev.clientX, ev.clientY);
       return;
     }
-    var row = ev.target.closest && ev.target.closest(".shop-item.shop-dragrow");
+    var tap = ev.target.closest && ev.target.closest(".shop-item");
+    var row = tap && tap.closest(".shop-dragrow");
     if(!row || shop.editing || (ev.button && ev.button !== 0)) return;
     cancelHold();
     row.classList.add("holding");
@@ -4577,12 +4737,13 @@ body.shop-is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     if(!state || !state.items.length) return;
     if(state.sample){ showToast("This is sample data. Make your own list to send it."); return; }
     var who = shopWho();
+    var week = state.week === "Untitled week" ? "" : (state.week || "").trim();
     var incoming = state.items.filter(function(i){ return i.include; }).map(function(i){
-      return SL.makeItem({ name:i.name, qty:i.qty, note:i.note, store:i.store, section:i.section }, who);
+      return SL.makeItem({ name:i.name, qty:i.qty, note:i.note, store:i.store, section:i.section, week:week }, who);
     });
     if(!incoming.length){ showToast("Nothing is kept on this list"); return; }
     var plan2 = SL.planMerge(shopList(), incoming);
-    shopWrite(plan2.add);
+    shopWrite(plan2.add.concat(week ? SL.retag(shopList(), incoming, week) : []));
     go("shop");
     var msg = "Added " + plan2.add.length + (plan2.add.length === 1 ? " item" : " items") + " to the shopping list.";
     if(plan2.skipped.length) msg += " " + plan2.skipped.length + " already on it.";
