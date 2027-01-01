@@ -39,7 +39,7 @@ what's being cooked, builds the week's JSON from `/private`, and hands back the 
 - **Edits autosave** in the browser, so a refresh never loses your work. When you're signed in,
   they also sync to your other devices. When you're signed out, they stay in this browser, so
   export the list if you want a copy elsewhere.
-- **Send to shopping list** adds the items you kept to the list you shop from (next section).
+- **Send to grocery list** adds the items you kept to the list you shop from (next section).
 - **Copy for Keep** is optional. It formats only the items you've kept (checked) into the plain-text format
   Google Keep expects, store by store. There's a whole-list copy button and a per-store copy
   button next to each store heading (Keep has choked on very long single pastes before).
@@ -70,14 +70,18 @@ config), `firestore.rules` (who may read/write).
 
 ## The flow
 
-1. **Home** has three actions: **Shopping list** (the list you shop from), **Recipes**
-   (browse, add and edit your recipes) and **Meal plan** (build this week's list).
-2. **Meals** is the recipe picker: tap recipes, and halve or double a batch.
+1. **Home** has four actions: **Create grocery list** (from meals, or type items into the list
+   you shop from), **Create meal plan** (build this week's list), **Add a recipe** and
+   **Manage recipes**. A list or meal plan under way shows above them, under **Pick up where
+   you left off**.
+2. **Meals** is the recipe picker: tap **+** to add a recipe, and halve or double a batch.
+   **Selected recipes for this week** stays in view under the search box. **Details** shows a
+   recipe's description and ingredients, with an **Edit recipe** button.
 3. **Staples** lists what you buy most weeks, ticked. Untick what you don't need this week, and
    answer the few questions that change (is it an "on" week for the every-other-week bread, is
    the seasonal item in season). Add, edit or remove staples here too.
-4. **Review** is the editable list. **Send to shopping list** adds what you kept to the
-   shopping list; Copy for Keep is still there too. Staples are folded into one line at the
+4. **Review** is the editable list. **Send to grocery list** adds what you kept to the
+   grocery list; Copy for Keep is still there too. Staples are folded into one line at the
    top; they're still on the list. **Make staples** turns items you pick into staples.
 
 ### Staples are never listed twice
@@ -101,7 +105,7 @@ The format is explained in [data/library/README.md](data/library/README.md).
 
 ## Adding and editing recipes
 
-Open **Recipes** from the home screen to see every recipe, grouped by main protein (with
+Open **Manage recipes** from the home screen to see every recipe, grouped by main protein (with
 **Other** for recipes that have none) and A to Z within each group. Tap one to edit it.
 
 **+ Add recipe** is on the home screen, on the Recipes page, and in the meal picker (as

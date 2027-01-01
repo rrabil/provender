@@ -6,13 +6,13 @@ Guidance for a Claude session generating Richard's weekly grocery list for Prove
 
 Provender (formerly Store Run; the name and icons come from `brand/`, see README) is a static web app (`index.html`) that shows Richard a draft weekly grocery list
 for review: he switches off what he doesn't need, edits names/quantities, adds what's
-missing, then uses **Send to shopping list**. The app's **Shopping list** is the actual list he
+missing, then uses **Send to grocery list**. The app's **Grocery list** is the actual list he
 and his wife shop from. When they're signed in, it syncs live between their devices through
 Firebase; signed out, everything stays in the browser. **Copy for Keep** still makes a
 paste-ready Google Keep version, but it's optional. The live app is at https://getprovender.app/.
 
 **Your job most weeks: produce the draft list as a JSON file he can load.** (He can also build
-a list in the app himself, from **Meal plan**.)
+a list in the app himself, from **Create meal plan**.)
 
 The public parts of this repo (`/data`, `index.html`) are generic — no household data.
 Richard's actual recipe library, staples list, and store routing live in `/private`, which
