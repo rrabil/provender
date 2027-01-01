@@ -2,9 +2,12 @@
    These values identify your Firebase project; they are not secrets. Access is
    controlled by firestore.rules (only the emails you list there can read or write).
    While apiKey still says PASTE_..., the app skips sync and works as before. */
+/* authDomain is the address Google names on its sign-in page. Ours is connected to this
+   project's Firebase Hosting; sign-in stops working if that connection is removed
+   (SETUP-SYNC.md, step 5). */
 window.STORERUN_FIREBASE = {
   apiKey: "AIzaSyCxR04jzayUfyKjTQHUKjrpLyrIlSXnYpk",
-  authDomain: "store-run-f1bd7.firebaseapp.com",
+  authDomain: "auth.getprovender.app",
   projectId: "store-run-f1bd7",
   appId: "1:891914467273:web:ac865dc5272e4cb860da18"
 };
