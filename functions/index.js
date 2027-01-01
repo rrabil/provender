@@ -41,7 +41,7 @@ const SCHEMA = {
 };
 
 const PHOTO_PROMPT = "These photos show a recipe (a cookbook page, recipe card, screenshot or handwritten note). " +
-  "Read the recipe's title and its ingredient list. Copy each ingredient line as written, including amounts and units; " +
+  "Read the recipe's title and its ingredient list, and write one short sentence describing the dish, based on the page's introduction if there is one. Copy each ingredient line as written, including amounts and units; " +
   "fix obvious misreadings, but don't invent ingredients that aren't shown. Leave out the method steps. " +
   "If there is no recipe or ingredient list, set found to false.";
 

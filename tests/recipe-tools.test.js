@@ -116,6 +116,46 @@
   var scan4 = T.fromScannedText("Directions\nStir well.\nBEAN SOUP\nIngredients\n1 can beans");
   eq("photo text: directions read first (two columns)", [scan4.name, scan4.text], ["Bean soup", "1 can beans"]);
 
+  /* A photographed page, as the reader reports it: [text, x, y, size, confidence]. A wide run of
+     spaces is a gap between columns. */
+  function page(rows) {
+    return rows.map(function (r) {
+      var size = r[3] || 40, x = r[1], words = [];
+      r[0].split(/(\s+)/).forEach(function (w) {
+        if (/^\s/.test(w)) { x += w.length * size * 0.3; return; }
+        words.push({ text: w, x0: x, x1: x + w.length * size * 0.5, y0: r[2], y1: r[2] + size });
+        x += w.length * size * 0.5;
+      });
+      return { conf: r[4] || 95, size: size, words: words };
+    });
+  }
+  var pg = T.readPage(page([
+    ["Sheet-Pan Chicken with", 100, 100, 90], ["Lemon and Olives", 100, 210, 90],
+    ["This is the chicken | make when friends come over. The yogurt", 100, 340], ["keeps the thighs juicy.", 100, 400],
+    ["2 pounds boneless chicken              Heat the oven to 425 degrees. In a", 100, 500],
+    ["thighs                                 large bowl, mix the salt and garlic.", 100, 560],
+    ["% cup Greek yogurt                     Add the chicken and turn to coat.", 100, 620],
+    ["5 teaspoon salt                        30 minutes, or overnight.", 100, 680],
+    ["1% milk                                Roast until done and serve.", 100, 740],
+    ["88 THE WEEKNIGHT KITCHEN", 100, 900, 25], ["zx q", 900, 950, 40, 12]
+  ]));
+  eq("photo page: two-line title from the biggest print", pg.name, "Sheet-Pan Chicken with Lemon and Olives");
+  eq("photo page: description is the opening of the introduction", pg.description, "This is the chicken I make when friends come over.");
+  eq("photo page: columns kept apart, wrapped lines joined, unreadable amounts marked", pg.text.split("\n"),
+    ["2 pounds boneless chicken thighs", "? cup Greek yogurt", "? teaspoon salt", "1% milk"]);
+  eq("photo page: says an amount is unclear", pg.unclear, true);
+  var pg2 = T.readPage(page([
+    ["BEAN SOUP", 100, 100, 70], ["Serves 8", 100, 200], ["INGREDIENTS", 100, 260], ["1%2 cups beans", 100, 320], ["Salt", 100, 380],
+    ["DIRECTIONS", 100, 440], ["Simmer the beans for 2 hours.", 100, 500], ["MORE SOUPS", 100, 600, 90]
+  ]));
+  eq("photo page: no introduction means no description", [pg2.name, pg2.description, pg2.text, pg2.unclear],
+    ["Bean soup", "", "1 1/2 cups beans\nSalt", false]);
+  eq("photo page: nothing readable", T.readPage([]), { name: "", description: "", text: "", unclear: false });
+  eq("describing words before a comma stay with the item", ["2 pounds boneless, skinless chicken thighs, trimmed", "1 onion, chopped", "4 boneless, skinless chicken breasts"].map(function (l) { var p = T.parseLine(l); return [p.name, p.note]; }),
+    [["Boneless, skinless chicken thighs", "trimmed"], ["Onion", "chopped"], ["Boneless, skinless chicken breasts", ""]]);
+  var ask = T.toIngredient(T.parseLine("? cup Greek yogurt"), { section: "DAIRY", store: "LIDL" });
+  eq("unreadable amount: unit kept, amount asked for", [ask.name, ask.quantity, ask.unit, ask.askAmount], ["Greek yogurt", null, "cup", true]);
+
   var failed = results.filter(function (r) { return !r.ok; });
   var report = {
     results: results, passed: results.length - failed.length, failed: failed.length,
